@@ -10,6 +10,7 @@ import { RecordCard } from "@/components/dashboard/record-card"
 import { RecordsTable } from "@/components/dashboard/records-table"
 import { VehicleHistorySheet } from "@/components/dashboard/vehicle-history-sheet"
 import { EditServiceRecordDialog } from "@/components/dashboard/edit-service-record-dialog"
+import { DeleteServiceRecordDialog } from "@/components/dashboard/delete-service-record-dialog"
 
 interface RecordsOverviewProps {
   records: ServiceRecordWithVehicle[]
@@ -30,6 +31,9 @@ export function RecordsOverview({
   const [editingRecord, setEditingRecord] =
     useState<ServiceRecordWithVehicle | null>(null)
   const [editOpen, setEditOpen] = useState(false)
+  const [deletingRecord, setDeletingRecord] =
+    useState<ServiceRecordWithVehicle | null>(null)
+  const [deleteOpen, setDeleteOpen] = useState(false)
 
   const isFiltered =
     !!searchParams.get("search") ||
@@ -45,6 +49,11 @@ export function RecordsOverview({
   function handleEdit(record: ServiceRecordWithVehicle) {
     setEditingRecord(record)
     setEditOpen(true)
+  }
+
+  function handleDelete(record: ServiceRecordWithVehicle) {
+    setDeletingRecord(record)
+    setDeleteOpen(true)
   }
 
   return (
@@ -77,6 +86,7 @@ export function RecordsOverview({
                 record={record}
                 onViewHistory={handleViewHistory}
                 onEdit={handleEdit}
+                onDelete={handleDelete}
               />
             ))}
           </div>
@@ -85,6 +95,7 @@ export function RecordsOverview({
               records={records}
               onViewHistory={handleViewHistory}
               onEdit={handleEdit}
+              onDelete={handleDelete}
             />
           </div>
         </>
@@ -100,6 +111,12 @@ export function RecordsOverview({
         record={editingRecord}
         open={editOpen}
         onOpenChange={setEditOpen}
+      />
+
+      <DeleteServiceRecordDialog
+        record={deletingRecord}
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
       />
     </div>
   )

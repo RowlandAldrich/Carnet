@@ -1,6 +1,6 @@
 "use client"
 
-import { History, Pencil } from "lucide-react"
+import { History, Pencil, Trash2 } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
@@ -19,12 +19,14 @@ interface RecordsTableProps {
   records: ServiceRecordWithVehicle[]
   onViewHistory: (vehicleId: string) => void
   onEdit: (record: ServiceRecordWithVehicle) => void
+  onDelete: (record: ServiceRecordWithVehicle) => void
 }
 
 export function RecordsTable({
   records,
   onViewHistory,
   onEdit,
+  onDelete,
 }: RecordsTableProps) {
   return (
     <div className="rounded-lg border">
@@ -83,6 +85,15 @@ export function RecordsTable({
                   >
                     <Pencil className="h-4 w-4" />
                     Edit
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    className="h-8 px-2"
+                    onClick={() => onDelete(record)}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
                   </Button>
                 </div>
               </TableCell>

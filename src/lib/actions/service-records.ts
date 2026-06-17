@@ -157,6 +157,32 @@ export async function updateServiceRecord(
   return { success: true }
 }
 
+/**
+ * Deletes a service record owned by the current user. The delete is scoped by
+ * userId so a record can never be removed by another user. Any vehicle that
+ * ends up with no remaining records is intentionally left in place.
+ */
+export async function deleteServiceRecord(id: string): Promise<ActionResult> {
+  const user = await requireUser()
+
+  try {
+    const result = await db.serviceRecord.deleteMany({
+      where: { id, userId: user.id },
+    })
+    if (result.count === 0) {
+      return { success: false, error: "Record not found." }
+    }
+  } catch {
+    return {
+      success: false,
+      error: "Something went wrong deleting the record. Please try again.",
+    }
+  }
+
+  revalidatePath("/dashboard")
+  return { success: true }
+}
+
 /** Fetches a vehicle's full service history for the current user. */
 export async function fetchVehicleHistory(
   vehicleId: string

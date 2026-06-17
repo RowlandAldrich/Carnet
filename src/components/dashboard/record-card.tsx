@@ -1,6 +1,6 @@
 "use client"
 
-import { Calendar, History, Pencil, User } from "lucide-react"
+import { Calendar, History, Pencil, Trash2, User } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
@@ -12,12 +12,14 @@ interface RecordCardProps {
   record: ServiceRecordWithVehicle
   onViewHistory: (vehicleId: string) => void
   onEdit: (record: ServiceRecordWithVehicle) => void
+  onDelete: (record: ServiceRecordWithVehicle) => void
 }
 
 export function RecordCard({
   record,
   onViewHistory,
   onEdit,
+  onDelete,
 }: RecordCardProps) {
   const { vehicle } = record
 
@@ -67,6 +69,15 @@ export function RecordCard({
           >
             <Pencil className="h-4 w-4" />
             Edit
+          </Button>
+          <Button
+            variant="destructive"
+            size="sm"
+            className="h-8 px-2"
+            onClick={() => onDelete(record)}
+          >
+            <Trash2 className="h-4 w-4" />
+            Delete
           </Button>
         </div>
       </CardContent>
