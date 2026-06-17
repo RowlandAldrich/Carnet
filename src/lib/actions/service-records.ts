@@ -81,6 +81,82 @@ export async function createServiceRecord(
   return { success: true }
 }
 
+/**
+ * Updates an existing service record owned by the current user. The vehicle is
+ * re-resolved by normalized license plate using the same upsert-by-plate logic
+ * as creation, so changing the plate can reassign the record to a different (or
+ * newly created) vehicle. Both operations run in a single transaction.
+ */
+export async function updateServiceRecord(
+  id: string,
+  values: unknown
+): Promise<ActionResult> {
+  const user = await requireUser()
+
+  const parsed = serviceRecordSchema.safeParse(values)
+  if (!parsed.success) {
+    return { success: false, error: "Please check the form and try again." }
+  }
+
+  const existing = await db.serviceRecord.findFirst({
+    where: { id, userId: user.id },
+    select: { id: true },
+  })
+  if (!existing) {
+    return { success: false, error: "Record not found." }
+  }
+
+  const {
+    make,
+    model,
+    year,
+    licensePlate,
+    clientName,
+    description,
+    serviceDate,
+  } = parsed.data
+  const normalizedPlate = normalizeLicensePlate(licensePlate)
+
+  try {
+    await db.$transaction(async (tx) => {
+      const vehicle = await tx.vehicle.upsert({
+        where: {
+          userId_licensePlate: {
+            userId: user.id,
+            licensePlate: normalizedPlate,
+          },
+        },
+        update: { make, model, year },
+        create: {
+          userId: user.id,
+          make,
+          model,
+          year,
+          licensePlate: normalizedPlate,
+        },
+      })
+
+      await tx.serviceRecord.update({
+        where: { id },
+        data: {
+          vehicleId: vehicle.id,
+          clientName,
+          description,
+          serviceDate,
+        },
+      })
+    })
+  } catch {
+    return {
+      success: false,
+      error: "Something went wrong updating the record. Please try again.",
+    }
+  }
+
+  revalidatePath("/dashboard")
+  return { success: true }
+}
+
 /** Fetches a vehicle's full service history for the current user. */
 export async function fetchVehicleHistory(
   vehicleId: string

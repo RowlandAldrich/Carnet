@@ -1,6 +1,6 @@
 "use client"
 
-import { History } from "lucide-react"
+import { History, Pencil } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
@@ -18,9 +18,14 @@ import {
 interface RecordsTableProps {
   records: ServiceRecordWithVehicle[]
   onViewHistory: (vehicleId: string) => void
+  onEdit: (record: ServiceRecordWithVehicle) => void
 }
 
-export function RecordsTable({ records, onViewHistory }: RecordsTableProps) {
+export function RecordsTable({
+  records,
+  onViewHistory,
+  onEdit,
+}: RecordsTableProps) {
   return (
     <div className="rounded-lg border">
       <Table>
@@ -31,7 +36,7 @@ export function RecordsTable({ records, onViewHistory }: RecordsTableProps) {
             <TableHead>Client</TableHead>
             <TableHead>Date</TableHead>
             <TableHead>Work performed</TableHead>
-            <TableHead className="text-right">History</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -60,15 +65,26 @@ export function RecordsTable({ records, onViewHistory }: RecordsTableProps) {
                 </span>
               </TableCell>
               <TableCell className="text-right">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-8 px-2 text-primary hover:text-primary"
-                  onClick={() => onViewHistory(record.vehicle.id)}
-                >
-                  <History className="h-4 w-4" />
-                  View
-                </Button>
+                <div className="flex items-center justify-end gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 px-2 text-primary hover:text-primary"
+                    onClick={() => onViewHistory(record.vehicle.id)}
+                  >
+                    <History className="h-4 w-4" />
+                    View
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 px-2"
+                    onClick={() => onEdit(record)}
+                  >
+                    <Pencil className="h-4 w-4" />
+                    Edit
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           ))}

@@ -1,6 +1,6 @@
 "use client"
 
-import { Calendar, History, User } from "lucide-react"
+import { Calendar, History, Pencil, User } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
@@ -11,9 +11,14 @@ import { Badge } from "@/components/ui/badge"
 interface RecordCardProps {
   record: ServiceRecordWithVehicle
   onViewHistory: (vehicleId: string) => void
+  onEdit: (record: ServiceRecordWithVehicle) => void
 }
 
-export function RecordCard({ record, onViewHistory }: RecordCardProps) {
+export function RecordCard({
+  record,
+  onViewHistory,
+  onEdit,
+}: RecordCardProps) {
   const { vehicle } = record
 
   return (
@@ -44,15 +49,26 @@ export function RecordCard({ record, onViewHistory }: RecordCardProps) {
 
         <p className="line-clamp-3 text-sm">{record.description}</p>
 
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-8 px-2 text-primary hover:text-primary"
-          onClick={() => onViewHistory(vehicle.id)}
-        >
-          <History className="h-4 w-4" />
-          View history
-        </Button>
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 px-2 text-primary hover:text-primary"
+            onClick={() => onViewHistory(vehicle.id)}
+          >
+            <History className="h-4 w-4" />
+            View history
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 px-2"
+            onClick={() => onEdit(record)}
+          >
+            <Pencil className="h-4 w-4" />
+            Edit
+          </Button>
+        </div>
       </CardContent>
     </Card>
   )

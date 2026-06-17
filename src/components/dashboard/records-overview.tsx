@@ -9,6 +9,7 @@ import { RecordsToolbar } from "@/components/dashboard/records-toolbar"
 import { RecordCard } from "@/components/dashboard/record-card"
 import { RecordsTable } from "@/components/dashboard/records-table"
 import { VehicleHistorySheet } from "@/components/dashboard/vehicle-history-sheet"
+import { EditServiceRecordDialog } from "@/components/dashboard/edit-service-record-dialog"
 
 interface RecordsOverviewProps {
   records: ServiceRecordWithVehicle[]
@@ -26,6 +27,9 @@ export function RecordsOverview({
     null
   )
   const [sheetOpen, setSheetOpen] = useState(false)
+  const [editingRecord, setEditingRecord] =
+    useState<ServiceRecordWithVehicle | null>(null)
+  const [editOpen, setEditOpen] = useState(false)
 
   const isFiltered =
     !!searchParams.get("search") ||
@@ -36,6 +40,11 @@ export function RecordsOverview({
   function handleViewHistory(vehicleId: string) {
     setSelectedVehicleId(vehicleId)
     setSheetOpen(true)
+  }
+
+  function handleEdit(record: ServiceRecordWithVehicle) {
+    setEditingRecord(record)
+    setEditOpen(true)
   }
 
   return (
@@ -67,11 +76,16 @@ export function RecordsOverview({
                 key={record.id}
                 record={record}
                 onViewHistory={handleViewHistory}
+                onEdit={handleEdit}
               />
             ))}
           </div>
           <div className="hidden lg:block">
-            <RecordsTable records={records} onViewHistory={handleViewHistory} />
+            <RecordsTable
+              records={records}
+              onViewHistory={handleViewHistory}
+              onEdit={handleEdit}
+            />
           </div>
         </>
       )}
@@ -80,6 +94,12 @@ export function RecordsOverview({
         vehicleId={selectedVehicleId}
         open={sheetOpen}
         onOpenChange={setSheetOpen}
+      />
+
+      <EditServiceRecordDialog
+        record={editingRecord}
+        open={editOpen}
+        onOpenChange={setEditOpen}
       />
     </div>
   )

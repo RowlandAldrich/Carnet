@@ -35,16 +35,19 @@ export function VehicleHistorySheet({
     if (!open || !vehicleId) return
 
     let active = true
-    setIsLoading(true)
-    setVehicle(null)
 
-    fetchVehicleHistory(vehicleId)
-      .then((data) => {
+    async function load(id: string) {
+      setIsLoading(true)
+      setVehicle(null)
+      try {
+        const data = await fetchVehicleHistory(id)
         if (active) setVehicle(data)
-      })
-      .finally(() => {
+      } finally {
         if (active) setIsLoading(false)
-      })
+      }
+    }
+
+    load(vehicleId)
 
     return () => {
       active = false

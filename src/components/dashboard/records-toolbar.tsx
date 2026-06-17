@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useRef, useState } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Search, X } from "lucide-react"
 
@@ -33,10 +33,18 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  const [searchValue, setSearchValue] = useState(
-    searchParams.get("search") ?? ""
-  )
+  const searchParam = searchParams.get("search")
+  const [searchValue, setSearchValue] = useState(searchParam ?? "")
+  const [prevSearchParam, setPrevSearchParam] = useState(searchParam)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // Sync the input when the URL's search param changes externally (browser
+  // back/forward or Clear filters). Adjusting state during render avoids the
+  // cascading re-render of doing this in an effect.
+  if (searchParam !== prevSearchParam) {
+    setPrevSearchParam(searchParam)
+    setSearchValue(searchParam ?? "")
+  }
 
   const updateParam = useCallback(
     (updates: Record<string, string | null>) => {
@@ -52,10 +60,6 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
     },
     [pathname, router, searchParams]
   )
-
-  useEffect(() => {
-    setSearchValue(searchParams.get("search") ?? "")
-  }, [searchParams])
 
   function handleSearchChange(value: string) {
     setSearchValue(value)
