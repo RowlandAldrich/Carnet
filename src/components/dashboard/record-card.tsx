@@ -4,6 +4,7 @@ import { Calendar, History, Pencil, Trash2, User } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
+import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -22,6 +23,9 @@ export function RecordCard({
   onDelete,
 }: RecordCardProps) {
   const { vehicle } = record
+  const { dict } = useDict()
+  const r = dict.dashboard.records
+  const c = dict.common
 
   return (
     <Card className="transition-shadow hover:shadow-md">
@@ -59,7 +63,7 @@ export function RecordCard({
             onClick={() => onViewHistory(vehicle.id)}
           >
             <History className="h-4 w-4" />
-            View history
+            {r.viewHistory}
           </Button>
           <Button
             variant="ghost"
@@ -68,7 +72,7 @@ export function RecordCard({
             onClick={() => onEdit(record)}
           >
             <Pencil className="h-4 w-4" />
-            Edit
+            {c.edit}
           </Button>
           <Button
             variant="destructive"
@@ -77,7 +81,7 @@ export function RecordCard({
             onClick={() => onDelete(record)}
           >
             <Trash2 className="h-4 w-4" />
-            Delete
+            {c.delete}
           </Button>
         </div>
       </CardContent>

@@ -7,6 +7,8 @@ import { Loader2 } from "lucide-react"
 
 import { deleteOwnedVehicle } from "@/lib/actions/owned-vehicles"
 import type { OwnedVehicle } from "@/lib/queries/owned-vehicles"
+import { fmt } from "@/i18n/dictionaries"
+import { useDict } from "@/i18n/context"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,6 +32,8 @@ export function DeleteCarDialog({
   onOpenChange,
 }: DeleteCarDialogProps) {
   const router = useRouter()
+  const { dict } = useDict()
+  const m = dict.dashboard.myCars
   const [isDeleting, setIsDeleting] = useState(false)
 
   async function handleConfirm(event: React.MouseEvent) {
@@ -45,7 +49,7 @@ export function DeleteCarDialog({
       return
     }
 
-    toast.success("Car removed.")
+    toast.success(m.removed)
     router.refresh()
     onOpenChange(false)
   }
@@ -54,24 +58,25 @@ export function DeleteCarDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove this car?</AlertDialogTitle>
+          <AlertDialogTitle>{m.deleteTitle}</AlertDialogTitle>
           <AlertDialogDescription>
-            {vehicle ? (
-              <>
-                This will remove the {vehicle.year} {vehicle.make}{" "}
-                {vehicle.model} ({vehicle.licensePlate}) from your garage. This
-                action cannot be undone.
-              </>
-            ) : (
-              "This action cannot be undone."
-            )}
+            {vehicle
+              ? fmt(m.deleteDescription, {
+                  year: vehicle.year,
+                  make: vehicle.make,
+                  model: vehicle.model,
+                  plate: vehicle.licensePlate,
+                })
+              : m.deleteFallback}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isDeleting}>
+            {dict.common.cancel}
+          </AlertDialogCancel>
           <AlertDialogAction onClick={handleConfirm} disabled={isDeleting}>
             {isDeleting && <Loader2 className="h-4 w-4 animate-spin" />}
-            Remove
+            {m.deleteConfirm}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

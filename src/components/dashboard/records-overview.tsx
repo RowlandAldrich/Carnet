@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation"
 import { ClipboardList, SearchX } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
+import { useDict } from "@/i18n/context"
 import { RecordsToolbar } from "@/components/dashboard/records-toolbar"
 import { RecordCard } from "@/components/dashboard/record-card"
 import { RecordsTable } from "@/components/dashboard/records-table"
@@ -24,15 +25,14 @@ export function RecordsOverview({
   onAddRecord,
 }: RecordsOverviewProps) {
   const searchParams = useSearchParams()
-  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
-    null
-  )
+  const { dict } = useDict()
+  const r = dict.dashboard.records
+
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
-  const [editingRecord, setEditingRecord] =
-    useState<ServiceRecordWithVehicle | null>(null)
+  const [editingRecord, setEditingRecord] = useState<ServiceRecordWithVehicle | null>(null)
   const [editOpen, setEditOpen] = useState(false)
-  const [deletingRecord, setDeletingRecord] =
-    useState<ServiceRecordWithVehicle | null>(null)
+  const [deletingRecord, setDeletingRecord] = useState<ServiceRecordWithVehicle | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
 
   const isFiltered =
@@ -64,21 +64,20 @@ export function RecordsOverview({
         isFiltered ? (
           <EmptyState
             icon={<SearchX className="h-6 w-6" />}
-            title="No matching records"
-            description="Try adjusting your search or filters."
+            title={r.noResults}
+            description={r.noResultsDesc}
           />
         ) : (
           <EmptyState
             icon={<ClipboardList className="h-6 w-6" />}
-            title="No service records yet"
-            description="Add your first service record to start building work history."
-            actionLabel="Add a record"
+            title={r.empty}
+            description={r.emptyDesc}
+            actionLabel={r.addRecord}
             onAction={onAddRecord}
           />
         )
       ) : (
         <>
-          {/* Cards on mobile/tablet, table on desktop */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
             {records.map((record) => (
               <RecordCard
@@ -106,13 +105,11 @@ export function RecordsOverview({
         open={sheetOpen}
         onOpenChange={setSheetOpen}
       />
-
       <EditServiceRecordDialog
         record={editingRecord}
         open={editOpen}
         onOpenChange={setEditOpen}
       />
-
       <DeleteServiceRecordDialog
         record={deletingRecord}
         open={deleteOpen}
@@ -130,22 +127,14 @@ interface EmptyStateProps {
   onAction?: () => void
 }
 
-function EmptyState({
-  icon,
-  title,
-  description,
-  actionLabel,
-  onAction,
-}: EmptyStateProps) {
+function EmptyState({ icon, title, description, actionLabel, onAction }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-16 text-center">
       <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
         {icon}
       </span>
       <h3 className="text-lg font-medium">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-        {description}
-      </p>
+      <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
       {actionLabel && onAction && (
         <button
           onClick={onAction}

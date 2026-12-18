@@ -6,6 +6,8 @@ import { CalendarClock, History } from "lucide-react"
 import { fetchVehicleHistory } from "@/lib/actions/service-records"
 import type { VehicleWithHistory } from "@/lib/queries/vehicles"
 import { formatDate } from "@/lib/utils/format"
+import { fmt } from "@/i18n/dictionaries"
+import { useDict } from "@/i18n/context"
 import {
   Sheet,
   SheetContent,
@@ -30,6 +32,8 @@ export function VehicleHistorySheet({
 }: VehicleHistorySheetProps) {
   const [vehicle, setVehicle] = useState<VehicleWithHistory | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const { dict } = useDict()
+  const h = dict.dashboard.history
 
   useEffect(() => {
     if (!open || !vehicleId) return
@@ -62,11 +66,9 @@ export function VehicleHistorySheet({
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <History className="h-5 w-5 text-primary" />
-            Vehicle history
+            {h.title}
           </SheetTitle>
-          <SheetDescription>
-            All service records for this vehicle, newest first.
-          </SheetDescription>
+          <SheetDescription>{h.description}</SheetDescription>
         </SheetHeader>
 
         <div className="space-y-5 px-4 pb-6">
@@ -87,12 +89,12 @@ export function VehicleHistorySheet({
                   <Badge variant="secondary" className="gap-1">
                     <CalendarClock className="h-3.5 w-3.5" />
                     {lastServiced
-                      ? `Last serviced ${formatDate(lastServiced)}`
-                      : "No services yet"}
+                      ? fmt(h.lastServiced, { date: formatDate(lastServiced) })
+                      : h.noServices}
                   </Badge>
                   <Badge variant="outline">
                     {vehicle.serviceRecords.length}{" "}
-                    {vehicle.serviceRecords.length === 1 ? "visit" : "visits"}
+                    {vehicle.serviceRecords.length === 1 ? h.visit : h.visits}
                   </Badge>
                 </div>
               </div>
@@ -108,7 +110,7 @@ export function VehicleHistorySheet({
                       {formatDate(record.serviceDate)}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      Client: {record.clientName}
+                      {h.clientLabel} {record.clientName}
                     </p>
                     <p className="mt-1 whitespace-pre-wrap text-sm">
                       {record.description}
@@ -123,9 +125,7 @@ export function VehicleHistorySheet({
           )}
 
           {!isLoading && !vehicle && (
-            <p className="text-sm text-muted-foreground">
-              Could not load this vehicle&apos;s history.
-            </p>
+            <p className="text-sm text-muted-foreground">{h.error}</p>
           )}
         </div>
       </SheetContent>

@@ -10,6 +10,7 @@ import { toast } from "sonner"
 import { Loader2 } from "lucide-react"
 
 import { loginSchema, type LoginInput } from "@/lib/validators/auth"
+import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -31,6 +32,8 @@ import {
 
 export function LoginForm() {
   const router = useRouter()
+  const { dict } = useDict()
+  const t = dict.auth.login
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const form = useForm<LoginInput>({
@@ -48,11 +51,11 @@ export function LoginForm() {
     setIsSubmitting(false)
 
     if (!result || result.error) {
-      toast.error("Invalid email or password.")
+      toast.error(t.error)
       return
     }
 
-    toast.success("Welcome back!")
+    toast.success(t.success)
     router.push("/dashboard")
     router.refresh()
   }
@@ -60,10 +63,8 @@ export function LoginForm() {
   return (
     <Card className="shadow-sm">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl">Sign in</CardTitle>
-        <CardDescription>
-          Enter your credentials to access your service records.
-        </CardDescription>
+        <CardTitle className="text-2xl">{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -77,7 +78,7 @@ export function LoginForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t.email}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
@@ -95,7 +96,7 @@ export function LoginForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t.password}</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -119,15 +120,15 @@ export function LoginForm() {
           disabled={isSubmitting}
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-          Sign in
+          {t.submit}
         </Button>
         <p className="text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
+          {t.noAccount}{" "}
           <Link
             href="/signup"
             className="font-medium text-primary hover:underline"
           >
-            Create one
+            {t.createOne}
           </Link>
         </p>
       </CardFooter>

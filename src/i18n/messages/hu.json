@@ -1,0 +1,131 @@
+{
+  "common": {
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "cancel": "Mégsem",
+    "saveChanges": "Módosítások mentése",
+    "pickDate": "Válassz dátumot"
+  },
+  "auth": {
+    "login": {
+      "title": "Bejelentkezés",
+      "description": "Add meg adataidat a szervizrekordok eléréséhez.",
+      "email": "E-mail",
+      "password": "Jelszó",
+      "submit": "Bejelentkezés",
+      "noAccount": "Nincs még fiókod?",
+      "createOne": "Hozz létre egyet",
+      "error": "Érvénytelen e-mail vagy jelszó.",
+      "success": "Üdvözlünk újra!"
+    },
+    "signup": {
+      "title": "Fiók létrehozása",
+      "description": "Kezdd el nyomon követni a javításokat, járműveket és ügyfeleket.",
+      "name": "Teljes név",
+      "email": "E-mail",
+      "password": "Jelszó",
+      "confirmPassword": "Jelszó megerősítése",
+      "submit": "Fiók létrehozása",
+      "hasAccount": "Már van fiókod?",
+      "signIn": "Jelentkezz be",
+      "success": "Fiók létrehozva. Üdvözöljük a Carnet-ben!",
+      "successFallback": "Fiók létrehozva. Kérjük, jelentkezz be."
+    }
+  },
+  "dashboard": {
+    "welcome": "Üdvözlünk újra, {name}",
+    "overview": "Íme a szervizrekordok áttekintése.",
+    "tabs": {
+      "records": "Összes rekord",
+      "new": "Új rekord",
+      "myCars": "Autóim"
+    },
+    "summary": {
+      "records": "Szervizrekordok",
+      "vehicles": "Járművek",
+      "clients": "Ügyfelek"
+    },
+    "records": {
+      "searchPlaceholder": "Keresés: gyártó, modell, rendszám, ügyfél vagy munka...",
+      "allMakes": "Összes gyártó",
+      "newestFirst": "Legújabb előre",
+      "oldestFirst": "Legrégebbi előre",
+      "clientAZ": "Ügyfél (A-Z)",
+      "plateAZ": "Rendszám (A-Z)",
+      "from": "Tól",
+      "to": "Ig",
+      "clearFilters": "Szűrők törlése",
+      "colVehicle": "Jármű",
+      "colPlate": "Rendszám",
+      "colClient": "Ügyfél",
+      "colDate": "Dátum",
+      "colWork": "Elvégzett munkák",
+      "colActions": "Műveletek",
+      "view": "Megtekintés",
+      "viewHistory": "Előzmények",
+      "noResults": "Nincs egyező rekord",
+      "noResultsDesc": "Próbáld módosítani a keresést vagy a szűrőket.",
+      "empty": "Még nincs szervizrekord",
+      "emptyDesc": "Add hozzá az első szervizrekordot a munkaelőzmények felépítéséhez.",
+      "addRecord": "Rekord hozzáadása"
+    },
+    "serviceForm": {
+      "newTitle": "Új szervizrekord",
+      "newDescription": "Rögzítsd az elvégzett munkákat. A járművek rendszám alapján azonosítódnak, így az ismételt látogatások automatikusan teljes előzményt alkotnak.",
+      "editTitle": "Szervizrekord szerkesztése",
+      "editDescription": "Frissítsd a jármű, ügyfél vagy munkák adatait. A rendszám módosítása újra hozzárendeli a rekordot a megfelelő járműhöz.",
+      "make": "Gyártó",
+      "model": "Modell",
+      "year": "Évjárat",
+      "licensePlate": "Rendszám",
+      "clientName": "Ügyfél neve",
+      "serviceDate": "Szerviz dátuma",
+      "workPerformed": "Elvégzett munkák",
+      "saveRecord": "Rekord mentése",
+      "added": "Szervizrekord hozzáadva.",
+      "updated": "Szervizrekord frissítve."
+    },
+    "deleteRecord": {
+      "title": "Törlöd a szervizrekordot?",
+      "description": "Ez véglegesen törli a {vehicle} ({plate}) {date}-i rekordját. Ez a művelet nem vonható vissza.",
+      "fallback": "Ez a művelet nem vonható vissza.",
+      "confirm": "Törlés",
+      "deleted": "Szervizrekord törölve."
+    },
+    "history": {
+      "title": "Jármű előzmények",
+      "description": "Az összes szervizrekord ennél a járműnél, legújabb először.",
+      "lastServiced": "Utolsó szerviz: {date}",
+      "noServices": "Még nincs szerviz",
+      "visit": "látogatás",
+      "visits": "látogatás",
+      "clientLabel": "Ügyfél:",
+      "error": "Nem sikerült betölteni a jármű előzményeit."
+    },
+    "myCars": {
+      "title": "Autóim",
+      "subtitle": "Háztartásod járművei.",
+      "addCar": "Autó hozzáadása",
+      "empty": "Még nincs autó",
+      "emptyDesc": "Add hozzá háztartásod járműveit, hogy egy helyen tarthasd őket.",
+      "formTitle": "Autó hozzáadása",
+      "formDescription": "Regisztrálj egy háztartásbeli járművet.",
+      "editTitle": "Autó szerkesztése",
+      "editDescription": "Frissítsd a jármű adatait.",
+      "deleteTitle": "Eltávolítja ezt az autót?",
+      "deleteDescription": "Ez eltávolítja a(z) {year} {make} {model} ({plate}) járművet a garázsodból. Ez a művelet nem vonható vissza.",
+      "deleteFallback": "Ez a művelet nem vonható vissza.",
+      "deleteConfirm": "Eltávolítás",
+      "make": "Gyártó",
+      "model": "Modell",
+      "year": "Évjárat",
+      "licensePlate": "Rendszám",
+      "added": "Autó hozzáadva.",
+      "updated": "Autó frissítve.",
+      "removed": "Autó eltávolítva."
+    },
+    "userMenu": {
+      "signOut": "Kijelentkezés"
+    }
+  }
+}

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "@/components/ui/sonner"
 import { Providers } from "@/components/providers"
+import { DictProvider } from "@/i18n/context"
+import { getServerDict } from "@/i18n/server"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,21 +22,25 @@ export const metadata: Metadata = {
     "Track vehicles, clients, and the work you've performed. A simple service-record manager for auto mechanics.",
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const { dict, locale } = await getServerDict()
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <Providers>
-          {children}
-          <Toaster richColors position="top-center" />
+          <DictProvider dict={dict} locale={locale}>
+            {children}
+            <Toaster richColors position="top-center" />
+          </DictProvider>
         </Providers>
       </body>
     </html>

@@ -11,6 +11,7 @@ import {
 } from "@/lib/validators/service-record"
 import { formatDate } from "@/lib/utils/format"
 import { cn } from "@/lib/utils"
+import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -43,6 +44,9 @@ export function ServiceRecordForm({
   resetOnSuccess = false,
 }: ServiceRecordFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const { dict } = useDict()
+  const f = dict.dashboard.serviceForm
+  const c = dict.common
 
   const form = useForm<ServiceRecordInput>({
     resolver: zodResolver(serviceRecordSchema),
@@ -68,7 +72,7 @@ export function ServiceRecordForm({
             name="make"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Make</FormLabel>
+                <FormLabel>{f.make}</FormLabel>
                 <FormControl>
                   <Input placeholder="Toyota" {...field} />
                 </FormControl>
@@ -81,7 +85,7 @@ export function ServiceRecordForm({
             name="model"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Model</FormLabel>
+                <FormLabel>{f.model}</FormLabel>
                 <FormControl>
                   <Input placeholder="Camry" {...field} />
                 </FormControl>
@@ -94,7 +98,7 @@ export function ServiceRecordForm({
             name="year"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Year</FormLabel>
+                <FormLabel>{f.year}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -119,7 +123,7 @@ export function ServiceRecordForm({
             name="licensePlate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>License plate</FormLabel>
+                <FormLabel>{f.licensePlate}</FormLabel>
                 <FormControl>
                   <Input
                     placeholder="ABC-1234"
@@ -136,7 +140,7 @@ export function ServiceRecordForm({
             name="clientName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Client name</FormLabel>
+                <FormLabel>{f.clientName}</FormLabel>
                 <FormControl>
                   <Input placeholder="Jane Doe" {...field} />
                 </FormControl>
@@ -149,7 +153,7 @@ export function ServiceRecordForm({
             name="serviceDate"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>Service date</FormLabel>
+                <FormLabel>{f.serviceDate}</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
@@ -162,7 +166,7 @@ export function ServiceRecordForm({
                         )}
                       >
                         <CalendarIcon className="h-4 w-4" />
-                        {field.value ? formatDate(field.value) : "Pick a date"}
+                        {field.value ? formatDate(field.value) : c.pickDate}
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
@@ -186,7 +190,7 @@ export function ServiceRecordForm({
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Work performed</FormLabel>
+              <FormLabel>{f.workPerformed}</FormLabel>
               <FormControl>
                 <Textarea
                   rows={4}

@@ -9,6 +9,7 @@ import {
   ownedVehicleSchema,
   type OwnedVehicleInput,
 } from "@/lib/validators/owned-vehicle"
+import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -36,6 +37,9 @@ export function CarForm({
   resetOnSuccess = false,
 }: CarFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const { dict } = useDict()
+  const m = dict.dashboard.myCars
+  const c = dict.common
 
   const form = useForm<OwnedVehicleInput>({
     resolver: zodResolver(ownedVehicleSchema),
@@ -61,7 +65,7 @@ export function CarForm({
             name="make"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Make</FormLabel>
+                <FormLabel>{m.make}</FormLabel>
                 <FormControl>
                   <Input placeholder="Toyota" {...field} />
                 </FormControl>
@@ -74,7 +78,7 @@ export function CarForm({
             name="model"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Model</FormLabel>
+                <FormLabel>{m.model}</FormLabel>
                 <FormControl>
                   <Input placeholder="Camry" {...field} />
                 </FormControl>
@@ -87,7 +91,7 @@ export function CarForm({
             name="year"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Year</FormLabel>
+                <FormLabel>{m.year}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -112,7 +116,7 @@ export function CarForm({
             name="licensePlate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>License plate</FormLabel>
+                <FormLabel>{m.licensePlate}</FormLabel>
                 <FormControl>
                   <Input
                     placeholder="ABC-1234"
@@ -128,7 +132,7 @@ export function CarForm({
         <div className="flex justify-end gap-2">
           {onCancel && (
             <Button type="button" variant="ghost" onClick={onCancel}>
-              Cancel
+              {c.cancel}
             </Button>
           )}
           <Button type="submit" disabled={isSubmitting}>

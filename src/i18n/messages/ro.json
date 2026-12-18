@@ -1,0 +1,131 @@
+{
+  "common": {
+    "edit": "Editează",
+    "delete": "Șterge",
+    "cancel": "Anulează",
+    "saveChanges": "Salvează modificările",
+    "pickDate": "Alege o dată"
+  },
+  "auth": {
+    "login": {
+      "title": "Autentificare",
+      "description": "Introdu datele de autentificare pentru a accesa înregistrările.",
+      "email": "Email",
+      "password": "Parolă",
+      "submit": "Autentificare",
+      "noAccount": "Nu ai cont?",
+      "createOne": "Creează unul",
+      "error": "Email sau parolă incorectă.",
+      "success": "Bun revenit!"
+    },
+    "signup": {
+      "title": "Creează-ți contul",
+      "description": "Începe să urmărești reparațiile, vehiculele și clienții.",
+      "name": "Nume complet",
+      "email": "Email",
+      "password": "Parolă",
+      "confirmPassword": "Confirmă parola",
+      "submit": "Creează cont",
+      "hasAccount": "Ai deja cont?",
+      "signIn": "Autentifică-te",
+      "success": "Cont creat. Bun venit pe Carnet!",
+      "successFallback": "Cont creat. Te rugăm să te autentifici."
+    }
+  },
+  "dashboard": {
+    "welcome": "Bun revenit, {name}",
+    "overview": "Iată o prezentare generală a înregistrărilor tale service.",
+    "tabs": {
+      "records": "Toate înregistrările",
+      "new": "Înregistrare nouă",
+      "myCars": "Mașinile mele"
+    },
+    "summary": {
+      "records": "Înregistrări service",
+      "vehicles": "Vehicule",
+      "clients": "Clienți"
+    },
+    "records": {
+      "searchPlaceholder": "Caută marcă, model, număr, client sau lucrare...",
+      "allMakes": "Toate mărcile",
+      "newestFirst": "Cele mai recente",
+      "oldestFirst": "Cele mai vechi",
+      "clientAZ": "Client (A-Z)",
+      "plateAZ": "Număr (A-Z)",
+      "from": "De la",
+      "to": "Până la",
+      "clearFilters": "Șterge filtrele",
+      "colVehicle": "Vehicul",
+      "colPlate": "Număr",
+      "colClient": "Client",
+      "colDate": "Dată",
+      "colWork": "Lucrări efectuate",
+      "colActions": "Acțiuni",
+      "view": "Vizualizare",
+      "viewHistory": "Istoric",
+      "noResults": "Nicio înregistrare potrivită",
+      "noResultsDesc": "Încearcă să ajustezi căutarea sau filtrele.",
+      "empty": "Nicio înregistrare service încă",
+      "emptyDesc": "Adaugă prima ta înregistrare service pentru a construi un istoric.",
+      "addRecord": "Adaugă o înregistrare"
+    },
+    "serviceForm": {
+      "newTitle": "Înregistrare service nouă",
+      "newDescription": "Înregistrează lucrările efectuate. Vehiculele sunt asociate după numărul de înmatriculare, astfel vizitele repetate construiesc un istoric complet.",
+      "editTitle": "Editează înregistrarea service",
+      "editDescription": "Actualizează detaliile vehiculului, clientului sau lucrărilor. Schimbarea numărului reasociază înregistrarea la vehiculul corespunzător.",
+      "make": "Marcă",
+      "model": "Model",
+      "year": "An",
+      "licensePlate": "Număr de înmatriculare",
+      "clientName": "Numele clientului",
+      "serviceDate": "Data service-ului",
+      "workPerformed": "Lucrări efectuate",
+      "saveRecord": "Salvează înregistrarea",
+      "added": "Înregistrare service adăugată.",
+      "updated": "Înregistrare service actualizată."
+    },
+    "deleteRecord": {
+      "title": "Ștergi înregistrarea service?",
+      "description": "Aceasta șterge definitiv înregistrarea din {date} pentru {vehicle} ({plate}). Acțiunea nu poate fi anulată.",
+      "fallback": "Acțiunea nu poate fi anulată.",
+      "confirm": "Șterge",
+      "deleted": "Înregistrare service ștearsă."
+    },
+    "history": {
+      "title": "Istoricul vehiculului",
+      "description": "Toate înregistrările service pentru acest vehicul, cele mai recente primele.",
+      "lastServiced": "Ultima service: {date}",
+      "noServices": "Nicio service încă",
+      "visit": "vizită",
+      "visits": "vizite",
+      "clientLabel": "Client:",
+      "error": "Nu s-a putut încărca istoricul vehiculului."
+    },
+    "myCars": {
+      "title": "Mașinile mele",
+      "subtitle": "Vehiculele tale de familie.",
+      "addCar": "Adaugă o mașină",
+      "empty": "Nicio mașină încă",
+      "emptyDesc": "Adaugă vehiculele de familie pentru a le păstra într-un loc.",
+      "formTitle": "Adaugă o mașină",
+      "formDescription": "Înregistrează unul dintre vehiculele tale de familie.",
+      "editTitle": "Editează mașina",
+      "editDescription": "Actualizează detaliile vehiculului.",
+      "deleteTitle": "Elimini această mașină?",
+      "deleteDescription": "Aceasta va elimina {year} {make} {model} ({plate}) din garajul tău. Acțiunea nu poate fi anulată.",
+      "deleteFallback": "Acțiunea nu poate fi anulată.",
+      "deleteConfirm": "Elimină",
+      "make": "Marcă",
+      "model": "Model",
+      "year": "An",
+      "licensePlate": "Număr de înmatriculare",
+      "added": "Mașină adăugată.",
+      "updated": "Mașină actualizată.",
+      "removed": "Mașină eliminată."
+    },
+    "userMenu": {
+      "signOut": "Deconectare"
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { type ServiceRecordInput } from "@/lib/validators/service-record"
 import { updateServiceRecord } from "@/lib/actions/service-records"
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
+import { useDict } from "@/i18n/context"
 import { ServiceRecordForm } from "@/components/dashboard/service-record-form"
 import {
   Dialog,
@@ -39,6 +40,8 @@ export function EditServiceRecordDialog({
   onOpenChange,
 }: EditServiceRecordDialogProps) {
   const router = useRouter()
+  const { dict } = useDict()
+  const f = dict.dashboard.serviceForm
 
   async function handleSubmit(values: ServiceRecordInput): Promise<boolean> {
     if (!record) return false
@@ -50,7 +53,7 @@ export function EditServiceRecordDialog({
       return false
     }
 
-    toast.success("Service record updated.")
+    toast.success(f.updated)
     router.refresh()
     onOpenChange(false)
     return true
@@ -60,17 +63,14 @@ export function EditServiceRecordDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Edit service record</DialogTitle>
-          <DialogDescription>
-            Update the vehicle, client, or work details. Changing the license
-            plate re-matches the record to the corresponding vehicle.
-          </DialogDescription>
+          <DialogTitle>{f.editTitle}</DialogTitle>
+          <DialogDescription>{f.editDescription}</DialogDescription>
         </DialogHeader>
         {record && (
           <ServiceRecordForm
             key={record.id}
             defaultValues={toFormValues(record)}
-            submitLabel="Save changes"
+            submitLabel={dict.common.saveChanges}
             onSubmit={handleSubmit}
           />
         )}

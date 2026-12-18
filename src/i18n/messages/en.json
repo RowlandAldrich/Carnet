@@ -1,0 +1,131 @@
+{
+  "common": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "saveChanges": "Save changes",
+    "pickDate": "Pick a date"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Enter your credentials to access your service records.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createOne": "Create one",
+      "error": "Invalid email or password.",
+      "success": "Welcome back!"
+    },
+    "signup": {
+      "title": "Create your account",
+      "description": "Start tracking your repairs, vehicles, and clients.",
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "success": "Account created. Welcome to Carnet!",
+      "successFallback": "Account created. Please sign in."
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome back, {name}",
+    "overview": "Here's an overview of your service records.",
+    "tabs": {
+      "records": "All records",
+      "new": "New record",
+      "myCars": "My cars"
+    },
+    "summary": {
+      "records": "Service records",
+      "vehicles": "Vehicles",
+      "clients": "Clients"
+    },
+    "records": {
+      "searchPlaceholder": "Search make, model, plate, client, or work...",
+      "allMakes": "All makes",
+      "newestFirst": "Newest first",
+      "oldestFirst": "Oldest first",
+      "clientAZ": "Client (A-Z)",
+      "plateAZ": "Plate (A-Z)",
+      "from": "From",
+      "to": "To",
+      "clearFilters": "Clear filters",
+      "colVehicle": "Vehicle",
+      "colPlate": "Plate",
+      "colClient": "Client",
+      "colDate": "Date",
+      "colWork": "Work performed",
+      "colActions": "Actions",
+      "view": "View",
+      "viewHistory": "View history",
+      "noResults": "No matching records",
+      "noResultsDesc": "Try adjusting your search or filters.",
+      "empty": "No service records yet",
+      "emptyDesc": "Add your first service record to start building work history.",
+      "addRecord": "Add a record"
+    },
+    "serviceForm": {
+      "newTitle": "New service record",
+      "newDescription": "Log the work performed. Vehicles are matched by license plate, so repeat visits build a full history automatically.",
+      "editTitle": "Edit service record",
+      "editDescription": "Update the vehicle, client, or work details. Changing the license plate re-matches the record to the corresponding vehicle.",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "licensePlate": "License plate",
+      "clientName": "Client name",
+      "serviceDate": "Service date",
+      "workPerformed": "Work performed",
+      "saveRecord": "Save record",
+      "added": "Service record added.",
+      "updated": "Service record updated."
+    },
+    "deleteRecord": {
+      "title": "Delete service record?",
+      "description": "This permanently removes the {date} record for {vehicle} ({plate}). This action cannot be undone.",
+      "fallback": "This action cannot be undone.",
+      "confirm": "Delete",
+      "deleted": "Service record deleted."
+    },
+    "history": {
+      "title": "Vehicle history",
+      "description": "All service records for this vehicle, newest first.",
+      "lastServiced": "Last serviced {date}",
+      "noServices": "No services yet",
+      "visit": "visit",
+      "visits": "visits",
+      "clientLabel": "Client:",
+      "error": "Could not load this vehicle's history."
+    },
+    "myCars": {
+      "title": "My cars",
+      "subtitle": "Your household vehicles.",
+      "addCar": "Add a car",
+      "empty": "No cars yet",
+      "emptyDesc": "Add your household vehicles to keep them in one place.",
+      "formTitle": "Add a car",
+      "formDescription": "Register one of your household vehicles.",
+      "editTitle": "Edit car",
+      "editDescription": "Update the details for this vehicle.",
+      "deleteTitle": "Remove this car?",
+      "deleteDescription": "This will remove the {year} {make} {model} ({plate}) from your garage. This action cannot be undone.",
+      "deleteFallback": "This action cannot be undone.",
+      "deleteConfirm": "Remove",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "licensePlate": "License plate",
+      "added": "Car added.",
+      "updated": "Car updated.",
+      "removed": "Car removed."
+    },
+    "userMenu": {
+      "signOut": "Sign out"
+    }
+  }
+}

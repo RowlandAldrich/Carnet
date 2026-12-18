@@ -5,6 +5,7 @@ import { toast } from "sonner"
 
 import { type OwnedVehicleInput } from "@/lib/validators/owned-vehicle"
 import { createOwnedVehicle } from "@/lib/actions/owned-vehicles"
+import { useDict } from "@/i18n/context"
 import { CarForm } from "@/components/dashboard/car-form"
 import {
   Card,
@@ -28,6 +29,8 @@ interface NewCarFormProps {
 
 export function NewCarForm({ onCreated, onCancel }: NewCarFormProps) {
   const router = useRouter()
+  const { dict } = useDict()
+  const m = dict.dashboard.myCars
 
   async function handleSubmit(values: OwnedVehicleInput): Promise<boolean> {
     const result = await createOwnedVehicle(values)
@@ -37,7 +40,7 @@ export function NewCarForm({ onCreated, onCancel }: NewCarFormProps) {
       return false
     }
 
-    toast.success("Car added.")
+    toast.success(m.added)
     router.refresh()
     onCreated()
     return true
@@ -46,15 +49,13 @@ export function NewCarForm({ onCreated, onCancel }: NewCarFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Add a car</CardTitle>
-        <CardDescription>
-          Register one of your household vehicles.
-        </CardDescription>
+        <CardTitle>{m.formTitle}</CardTitle>
+        <CardDescription>{m.formDescription}</CardDescription>
       </CardHeader>
       <CardContent>
         <CarForm
           defaultValues={defaultValues}
-          submitLabel="Add car"
+          submitLabel={m.addCar}
           onSubmit={handleSubmit}
           onCancel={onCancel}
         />

@@ -4,6 +4,7 @@ import { History, Pencil, Trash2 } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
+import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -28,17 +29,21 @@ export function RecordsTable({
   onEdit,
   onDelete,
 }: RecordsTableProps) {
+  const { dict } = useDict()
+  const r = dict.dashboard.records
+  const c = dict.common
+
   return (
     <div className="rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Vehicle</TableHead>
-            <TableHead>Plate</TableHead>
-            <TableHead>Client</TableHead>
-            <TableHead>Date</TableHead>
-            <TableHead>Work performed</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead>{r.colVehicle}</TableHead>
+            <TableHead>{r.colPlate}</TableHead>
+            <TableHead>{r.colClient}</TableHead>
+            <TableHead>{r.colDate}</TableHead>
+            <TableHead>{r.colWork}</TableHead>
+            <TableHead className="text-right">{r.colActions}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -75,7 +80,7 @@ export function RecordsTable({
                     onClick={() => onViewHistory(record.vehicle.id)}
                   >
                     <History className="h-4 w-4" />
-                    View
+                    {r.view}
                   </Button>
                   <Button
                     variant="ghost"
@@ -84,7 +89,7 @@ export function RecordsTable({
                     onClick={() => onEdit(record)}
                   >
                     <Pencil className="h-4 w-4" />
-                    Edit
+                    {c.edit}
                   </Button>
                   <Button
                     variant="destructive"
@@ -93,7 +98,7 @@ export function RecordsTable({
                     onClick={() => onDelete(record)}
                   >
                     <Trash2 className="h-4 w-4" />
-                    Delete
+                    {c.delete}
                   </Button>
                 </div>
               </TableCell>

@@ -5,6 +5,7 @@ import { toast } from "sonner"
 
 import { type ServiceRecordInput } from "@/lib/validators/service-record"
 import { createServiceRecord } from "@/lib/actions/service-records"
+import { useDict } from "@/i18n/context"
 import { ServiceRecordForm } from "@/components/dashboard/service-record-form"
 import {
   Card,
@@ -32,6 +33,8 @@ function createDefaultValues(): ServiceRecordInput {
 
 export function NewServiceRecordForm({ onCreated }: NewServiceRecordFormProps) {
   const router = useRouter()
+  const { dict } = useDict()
+  const f = dict.dashboard.serviceForm
 
   async function handleSubmit(values: ServiceRecordInput): Promise<boolean> {
     const result = await createServiceRecord(values)
@@ -41,7 +44,7 @@ export function NewServiceRecordForm({ onCreated }: NewServiceRecordFormProps) {
       return false
     }
 
-    toast.success("Service record added.")
+    toast.success(f.added)
     router.refresh()
     onCreated?.()
     return true
@@ -50,16 +53,13 @@ export function NewServiceRecordForm({ onCreated }: NewServiceRecordFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>New service record</CardTitle>
-        <CardDescription>
-          Log the work performed. Vehicles are matched by license plate, so
-          repeat visits build a full history automatically.
-        </CardDescription>
+        <CardTitle>{f.newTitle}</CardTitle>
+        <CardDescription>{f.newDescription}</CardDescription>
       </CardHeader>
       <CardContent>
         <ServiceRecordForm
           defaultValues={createDefaultValues()}
-          submitLabel="Save record"
+          submitLabel={f.saveRecord}
           onSubmit={handleSubmit}
           resetOnSuccess
         />

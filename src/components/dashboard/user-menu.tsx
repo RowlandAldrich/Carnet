@@ -5,6 +5,7 @@ import { signOut } from "next-auth/react"
 import { LogOut } from "lucide-react"
 
 import { getInitials } from "@/lib/utils/format"
+import { useDict } from "@/i18n/context"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -22,6 +23,7 @@ interface UserMenuProps {
 
 export function UserMenu({ name, email }: UserMenuProps) {
   const router = useRouter()
+  const { dict } = useDict()
 
   async function handleSignOut() {
     await signOut({ redirect: false })
@@ -48,7 +50,7 @@ export function UserMenu({ name, email }: UserMenuProps) {
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer">
           <LogOut className="h-4 w-4" />
-          Sign out
+          {dict.dashboard.userMenu.signOut}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

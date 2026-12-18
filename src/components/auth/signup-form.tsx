@@ -11,6 +11,7 @@ import { Loader2 } from "lucide-react"
 
 import { signupSchema, type SignupInput } from "@/lib/validators/auth"
 import { registerUser } from "@/lib/actions/auth"
+import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -32,6 +33,8 @@ import {
 
 export function SignupForm() {
   const router = useRouter()
+  const { dict } = useDict()
+  const t = dict.auth.signup
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const form = useForm<SignupInput>({
@@ -54,7 +57,6 @@ export function SignupForm() {
       return
     }
 
-    // Account created - sign the user in immediately.
     const signInResult = await signIn("credentials", {
       email: values.email,
       password: values.password,
@@ -63,12 +65,12 @@ export function SignupForm() {
     setIsSubmitting(false)
 
     if (!signInResult || signInResult.error) {
-      toast.success("Account created. Please sign in.")
+      toast.success(t.successFallback)
       router.push("/login")
       return
     }
 
-    toast.success("Account created. Welcome to Carnet!")
+    toast.success(t.success)
     router.push("/dashboard")
     router.refresh()
   }
@@ -76,10 +78,8 @@ export function SignupForm() {
   return (
     <Card className="shadow-sm">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl">Create your account</CardTitle>
-        <CardDescription>
-          Start tracking your repairs, vehicles, and clients.
-        </CardDescription>
+        <CardTitle className="text-2xl">{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -93,7 +93,7 @@ export function SignupForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full name</FormLabel>
+                  <FormLabel>{t.name}</FormLabel>
                   <FormControl>
                     <Input
                       autoComplete="name"
@@ -110,7 +110,7 @@ export function SignupForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t.email}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
@@ -128,7 +128,7 @@ export function SignupForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t.password}</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -146,7 +146,7 @@ export function SignupForm() {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm password</FormLabel>
+                  <FormLabel>{t.confirmPassword}</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -170,15 +170,15 @@ export function SignupForm() {
           disabled={isSubmitting}
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-          Create account
+          {t.submit}
         </Button>
         <p className="text-center text-sm text-muted-foreground">
-          Already have an account?{" "}
+          {t.hasAccount}{" "}
           <Link
             href="/login"
             className="font-medium text-primary hover:underline"
           >
-            Sign in
+            {t.signIn}
           </Link>
         </p>
       </CardFooter>

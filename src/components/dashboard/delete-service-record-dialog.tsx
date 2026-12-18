@@ -8,6 +8,8 @@ import { Loader2 } from "lucide-react"
 import { deleteServiceRecord } from "@/lib/actions/service-records"
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
+import { fmt } from "@/i18n/dictionaries"
+import { useDict } from "@/i18n/context"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -31,6 +33,8 @@ export function DeleteServiceRecordDialog({
   onOpenChange,
 }: DeleteServiceRecordDialogProps) {
   const router = useRouter()
+  const { dict } = useDict()
+  const d = dict.dashboard.deleteRecord
   const [isDeleting, setIsDeleting] = useState(false)
 
   async function handleConfirm(event: React.MouseEvent) {
@@ -46,7 +50,7 @@ export function DeleteServiceRecordDialog({
       return
     }
 
-    toast.success("Service record deleted.")
+    toast.success(d.deleted)
     router.refresh()
     onOpenChange(false)
   }
@@ -55,24 +59,22 @@ export function DeleteServiceRecordDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete service record?</AlertDialogTitle>
+          <AlertDialogTitle>{d.title}</AlertDialogTitle>
           <AlertDialogDescription>
-            {record ? (
-              <>
-                This permanently removes the {formatDate(record.serviceDate)}{" "}
-                record for {record.vehicle.make} {record.vehicle.model} (
-                {record.vehicle.licensePlate}). This action cannot be undone.
-              </>
-            ) : (
-              "This action cannot be undone."
-            )}
+            {record
+              ? fmt(d.description, {
+                  date: formatDate(record.serviceDate),
+                  vehicle: `${record.vehicle.make} ${record.vehicle.model}`,
+                  plate: record.vehicle.licensePlate,
+                })
+              : d.fallback}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isDeleting}>{dict.common.cancel}</AlertDialogCancel>
           <AlertDialogAction onClick={handleConfirm} disabled={isDeleting}>
             {isDeleting && <Loader2 className="h-4 w-4 animate-spin" />}
-            Delete
+            {d.confirm}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

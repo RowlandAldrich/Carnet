@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { type OwnedVehicleInput } from "@/lib/validators/owned-vehicle"
 import { updateOwnedVehicle } from "@/lib/actions/owned-vehicles"
 import type { OwnedVehicle } from "@/lib/queries/owned-vehicles"
+import { useDict } from "@/i18n/context"
 import { CarForm } from "@/components/dashboard/car-form"
 import {
   Dialog,
@@ -36,6 +37,8 @@ export function EditCarDialog({
   onOpenChange,
 }: EditCarDialogProps) {
   const router = useRouter()
+  const { dict } = useDict()
+  const m = dict.dashboard.myCars
 
   async function handleSubmit(values: OwnedVehicleInput): Promise<boolean> {
     if (!vehicle) return false
@@ -47,7 +50,7 @@ export function EditCarDialog({
       return false
     }
 
-    toast.success("Car updated.")
+    toast.success(m.updated)
     router.refresh()
     onOpenChange(false)
     return true
@@ -57,16 +60,14 @@ export function EditCarDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit car</DialogTitle>
-          <DialogDescription>
-            Update the details for this vehicle.
-          </DialogDescription>
+          <DialogTitle>{m.editTitle}</DialogTitle>
+          <DialogDescription>{m.editDescription}</DialogDescription>
         </DialogHeader>
         {vehicle && (
           <CarForm
             key={vehicle.id}
             defaultValues={toFormValues(vehicle)}
-            submitLabel="Save changes"
+            submitLabel={dict.common.saveChanges}
             onSubmit={handleSubmit}
           />
         )}

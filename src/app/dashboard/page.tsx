@@ -9,6 +9,8 @@ import {
 } from "@/lib/queries/service-records"
 import { getUserVehicleMakes } from "@/lib/queries/vehicles"
 import { getOwnedVehicles } from "@/lib/queries/owned-vehicles"
+import { getServerDict } from "@/i18n/server"
+import { fmt } from "@/i18n/dictionaries"
 import { DashboardHeader } from "@/components/dashboard/dashboard-header"
 import { SummaryCards } from "@/components/dashboard/summary-cards"
 import { DashboardTabs } from "@/components/dashboard/dashboard-tabs"
@@ -28,8 +30,11 @@ export default async function DashboardPage({
 }: {
   searchParams: Promise<SearchParams>
 }) {
-  const user = await requireUser()
-  const params = await searchParams
+  const [user, { dict, locale }, params] = await Promise.all([
+    requireUser(),
+    getServerDict(),
+    searchParams,
+  ])
 
   const filter = {
     search: single(params.search),
@@ -54,15 +59,14 @@ export default async function DashboardPage({
       <DashboardHeader
         name={user.name ?? "Mechanic"}
         email={user.email ?? ""}
+        locale={locale}
       />
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
-            Welcome back, {firstName}
+            {fmt(dict.dashboard.welcome, { name: firstName })}
           </h1>
-          <p className="text-muted-foreground">
-            Here&apos;s an overview of your service records.
-          </p>
+          <p className="text-muted-foreground">{dict.dashboard.overview}</p>
         </div>
 
         <SummaryCards summary={summary} />

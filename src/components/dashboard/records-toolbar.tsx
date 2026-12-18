@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { Search, X } from "lucide-react"
 
+import { useDict } from "@/i18n/context"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -17,13 +18,6 @@ import {
 
 const ALL_MAKES = "all"
 
-const sortOptions = [
-  { value: "serviceDate.desc", label: "Newest first" },
-  { value: "serviceDate.asc", label: "Oldest first" },
-  { value: "clientName.asc", label: "Client (A-Z)" },
-  { value: "licensePlate.asc", label: "Plate (A-Z)" },
-]
-
 interface RecordsToolbarProps {
   makes: string[]
 }
@@ -32,15 +26,21 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const { dict } = useDict()
+  const r = dict.dashboard.records
+
+  const sortOptions = [
+    { value: "serviceDate.desc", label: r.newestFirst },
+    { value: "serviceDate.asc", label: r.oldestFirst },
+    { value: "clientName.asc", label: r.clientAZ },
+    { value: "licensePlate.asc", label: r.plateAZ },
+  ]
 
   const searchParam = searchParams.get("search")
   const [searchValue, setSearchValue] = useState(searchParam ?? "")
   const [prevSearchParam, setPrevSearchParam] = useState(searchParam)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Sync the input when the URL's search param changes externally (browser
-  // back/forward or Clear filters). Adjusting state during render avoids the
-  // cascading re-render of doing this in an effect.
   if (searchParam !== prevSearchParam) {
     setPrevSearchParam(searchParam)
     setSearchValue(searchParam ?? "")
@@ -95,7 +95,7 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
           <Input
             value={searchValue}
             onChange={(event) => handleSearchChange(event.target.value)}
-            placeholder="Search make, model, plate, client, or work..."
+            placeholder={r.searchPlaceholder}
             className="pl-9"
           />
         </div>
@@ -106,10 +106,10 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
           }
         >
           <SelectTrigger className="sm:w-44">
-            <SelectValue placeholder="All makes" />
+            <SelectValue placeholder={r.allMakes} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={ALL_MAKES}>All makes</SelectItem>
+            <SelectItem value={ALL_MAKES}>{r.allMakes}</SelectItem>
             {makes.map((make) => (
               <SelectItem key={make} value={make}>
                 {make}
@@ -140,7 +140,7 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="grid gap-1.5">
           <Label htmlFor="dateFrom" className="text-xs text-muted-foreground">
-            From
+            {r.from}
           </Label>
           <Input
             id="dateFrom"
@@ -155,7 +155,7 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="dateTo" className="text-xs text-muted-foreground">
-            To
+            {r.to}
           </Label>
           <Input
             id="dateTo"
@@ -176,7 +176,7 @@ export function RecordsToolbar({ makes }: RecordsToolbarProps) {
             className="self-start sm:self-auto"
           >
             <X className="h-4 w-4" />
-            Clear filters
+            {r.clearFilters}
           </Button>
         )}
       </div>

@@ -1,19 +1,32 @@
+"use client"
+
 import { Car, ClipboardList, Users } from "lucide-react"
 
 import { Card, CardContent } from "@/components/ui/card"
 import type { RecordsSummary } from "@/lib/queries/service-records"
-
-const items = [
-  {
-    key: "totalRecords" as const,
-    label: "Service records",
-    icon: ClipboardList,
-  },
-  { key: "totalVehicles" as const, label: "Vehicles", icon: Car },
-  { key: "totalClients" as const, label: "Clients", icon: Users },
-]
+import { useDict } from "@/i18n/context"
 
 export function SummaryCards({ summary }: { summary: RecordsSummary }) {
+  const { dict } = useDict()
+
+  const items = [
+    {
+      key: "totalRecords" as const,
+      label: dict.dashboard.summary.records,
+      icon: ClipboardList,
+    },
+    {
+      key: "totalVehicles" as const,
+      label: dict.dashboard.summary.vehicles,
+      icon: Car,
+    },
+    {
+      key: "totalClients" as const,
+      label: dict.dashboard.summary.clients,
+      icon: Users,
+    },
+  ]
+
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {items.map(({ key, label, icon: Icon }) => (

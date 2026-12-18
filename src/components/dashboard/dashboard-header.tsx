@@ -1,18 +1,22 @@
+import { type Locale } from "@/i18n/types"
 import { Logo } from "@/components/brand/logo"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { LanguageSelector } from "@/components/language-selector"
 import { UserMenu } from "@/components/dashboard/user-menu"
 
 interface DashboardHeaderProps {
   name: string
   email: string
+  locale: Locale
 }
 
-export function DashboardHeader({ name, email }: DashboardHeaderProps) {
+export function DashboardHeader({ name, email, locale }: DashboardHeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
         <div className="flex items-center gap-1">
+          <LanguageSelector locale={locale} />
           <ThemeToggle />
           <UserMenu name={name} email={email} />
         </div>
