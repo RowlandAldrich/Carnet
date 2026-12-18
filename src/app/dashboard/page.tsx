@@ -8,6 +8,7 @@ import {
   type SortOrder,
 } from "@/lib/queries/service-records"
 import { getUserVehicleMakes } from "@/lib/queries/vehicles"
+import { getOwnedVehicles } from "@/lib/queries/owned-vehicles"
 import { DashboardHeader } from "@/components/dashboard/dashboard-header"
 import { SummaryCards } from "@/components/dashboard/summary-cards"
 import { DashboardTabs } from "@/components/dashboard/dashboard-tabs"
@@ -39,10 +40,11 @@ export default async function DashboardPage({
     sortOrder: single(params.sortOrder) as SortOrder | undefined,
   }
 
-  const [records, makes, summary] = await Promise.all([
+  const [records, makes, summary, ownedVehicles] = await Promise.all([
     getServiceRecords(user.id, filter),
     getUserVehicleMakes(user.id),
     getRecordsSummary(user.id),
+    getOwnedVehicles(user.id),
   ])
 
   const firstName = (user.name ?? "there").split(" ")[0]
@@ -65,7 +67,7 @@ export default async function DashboardPage({
 
         <SummaryCards summary={summary} />
 
-        <DashboardTabs records={records} makes={makes} />
+        <DashboardTabs records={records} makes={makes} ownedVehicles={ownedVehicles} />
       </main>
     </div>
   )
