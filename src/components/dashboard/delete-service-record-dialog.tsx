@@ -8,7 +8,7 @@ import { Loader2 } from "lucide-react"
 import { deleteServiceRecord } from "@/lib/actions/service-records"
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { formatDate } from "@/lib/utils/format"
-import { fmt } from "@/i18n/dictionaries"
+import { fmt } from "@/i18n/utils"
 import { useDict } from "@/i18n/context"
 import {
   AlertDialog,

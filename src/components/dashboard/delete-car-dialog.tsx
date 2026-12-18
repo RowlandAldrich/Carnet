@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react"
 
 import { deleteOwnedVehicle } from "@/lib/actions/owned-vehicles"
 import type { OwnedVehicle } from "@/lib/queries/owned-vehicles"
-import { fmt } from "@/i18n/dictionaries"
+import { fmt } from "@/i18n/utils"
 import { useDict } from "@/i18n/context"
 import {
   AlertDialog,

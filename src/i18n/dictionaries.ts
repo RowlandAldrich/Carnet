@@ -14,8 +14,3 @@ const loaders: Record<Locale, () => Promise<Dictionary>> = {
 export async function getDictionary(locale: Locale): Promise<Dictionary> {
   return loaders[locale]?.() ?? loaders[DEFAULT_LOCALE]()
 }
-
-/** Replaces {key} placeholders in a string. */
-export function fmt(str: string, vars: Record<string, string | number>): string {
-  return str.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? `{${key}}`))
-}

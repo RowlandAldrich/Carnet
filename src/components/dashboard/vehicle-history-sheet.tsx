@@ -6,7 +6,7 @@ import { CalendarClock, History } from "lucide-react"
 import { fetchVehicleHistory } from "@/lib/actions/service-records"
 import type { VehicleWithHistory } from "@/lib/queries/vehicles"
 import { formatDate } from "@/lib/utils/format"
-import { fmt } from "@/i18n/dictionaries"
+import { fmt } from "@/i18n/utils"
 import { useDict } from "@/i18n/context"
 import {
   Sheet,
