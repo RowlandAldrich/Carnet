@@ -1,4 +1,3 @@
-import { Suspense } from "react"
 import type { Metadata } from "next"
 
 import { requireUser } from "@/lib/auth-utils"
@@ -66,9 +65,7 @@ export default async function DashboardPage({
 
         <SummaryCards summary={summary} />
 
-        <Suspense fallback={null}>
-          <DashboardTabs records={records} makes={makes} />
-        </Suspense>
+        <DashboardTabs records={records} makes={makes} />
       </main>
     </div>
   )
