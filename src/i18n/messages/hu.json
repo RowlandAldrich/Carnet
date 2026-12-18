@@ -81,6 +81,10 @@
       "clientName": "Ügyfél neve",
       "serviceDate": "Szerviz dátuma",
       "workPerformed": "Elvégzett munkák",
+      "makePlaceholder": "Opel",
+      "modelPlaceholder": "Astra",
+      "clientPlaceholder": "Kovács János",
+      "descriptionPlaceholder": "Első fékbetétek és tárcsák cseréje, fékfolyadék csere...",
       "saveRecord": "Rekord mentése",
       "added": "Szervizrekord hozzáadva.",
       "updated": "Szervizrekord frissítve."

@@ -81,6 +81,10 @@
       "clientName": "Client name",
       "serviceDate": "Service date",
       "workPerformed": "Work performed",
+      "makePlaceholder": "Toyota",
+      "modelPlaceholder": "Camry",
+      "clientPlaceholder": "Jane Doe",
+      "descriptionPlaceholder": "Replaced front brake pads and rotors, flushed brake fluid...",
       "saveRecord": "Save record",
       "added": "Service record added.",
       "updated": "Service record updated."

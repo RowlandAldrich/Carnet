@@ -3,6 +3,7 @@
 import { Pencil, Trash2 } from "lucide-react"
 
 import type { OwnedVehicle } from "@/lib/queries/owned-vehicles"
+import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -14,6 +15,9 @@ interface CarCardProps {
 }
 
 export function CarCard({ vehicle, onEdit, onDelete }: CarCardProps) {
+  const { dict } = useDict()
+  const c = dict.common
+
   return (
     <Card className="transition-shadow hover:shadow-md">
       <CardContent className="space-y-3">
@@ -36,7 +40,7 @@ export function CarCard({ vehicle, onEdit, onDelete }: CarCardProps) {
             onClick={() => onEdit(vehicle)}
           >
             <Pencil className="h-4 w-4" />
-            Edit
+            {c.edit}
           </Button>
           <Button
             variant="destructive"
@@ -45,7 +49,7 @@ export function CarCard({ vehicle, onEdit, onDelete }: CarCardProps) {
             onClick={() => onDelete(vehicle)}
           >
             <Trash2 className="h-4 w-4" />
-            Delete
+            {c.delete}
           </Button>
         </div>
       </CardContent>

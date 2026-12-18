@@ -81,6 +81,10 @@
       "clientName": "Numele clientului",
       "serviceDate": "Data service-ului",
       "workPerformed": "Lucrări efectuate",
+      "makePlaceholder": "Dacia",
+      "modelPlaceholder": "Logan",
+      "clientPlaceholder": "Ion Popescu",
+      "descriptionPlaceholder": "Înlocuit plăcuțe frână față și discuri, schimbat lichid de frână...",
       "saveRecord": "Salvează înregistrarea",
       "added": "Înregistrare service adăugată.",
       "updated": "Înregistrare service actualizată."

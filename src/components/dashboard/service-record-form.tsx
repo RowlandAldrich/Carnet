@@ -74,7 +74,7 @@ export function ServiceRecordForm({
               <FormItem>
                 <FormLabel>{f.make}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Toyota" {...field} />
+                  <Input placeholder={f.makePlaceholder} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -87,7 +87,7 @@ export function ServiceRecordForm({
               <FormItem>
                 <FormLabel>{f.model}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Camry" {...field} />
+                  <Input placeholder={f.modelPlaceholder} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -142,7 +142,7 @@ export function ServiceRecordForm({
               <FormItem>
                 <FormLabel>{f.clientName}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Jane Doe" {...field} />
+                  <Input placeholder={f.clientPlaceholder} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -194,7 +194,7 @@ export function ServiceRecordForm({
               <FormControl>
                 <Textarea
                   rows={4}
-                  placeholder="Replaced front brake pads and rotors, flushed brake fluid..."
+                  placeholder={f.descriptionPlaceholder}
                   {...field}
                 />
               </FormControl>
