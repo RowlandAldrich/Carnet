@@ -114,7 +114,9 @@
       "noResultsDesc": "Change the search or clear the filters to see more.",
       "empty": "No entries yet",
       "emptyDesc": "Log the first service to start the logbook. Repeat visits to the same plate build its history.",
-      "addRecord": "Log a service"
+      "addRecord": "Log a service",
+      "colMileage": "Km",
+      "colCost": "Cost"
     },
     "serviceForm": {
       "newTitle": "New entry",
@@ -134,7 +136,12 @@
       "descriptionPlaceholder": "Replaced front brake pads and rotors, flushed brake fluid...",
       "saveRecord": "Log service",
       "added": "Service logged.",
-      "updated": "Service record updated."
+      "updated": "Service record updated.",
+      "mileage": "Mileage",
+      "laborCost": "Labor ({currency})",
+      "partsCost": "Parts ({currency})",
+      "total": "Total: {amount}",
+      "optional": "Optional"
     },
     "deleteRecord": {
       "title": "Delete service record?",
@@ -151,7 +158,12 @@
       "visit": "visit",
       "visits": "visits",
       "clientLabel": "Client:",
-      "error": "Could not load this vehicle's history."
+      "error": "Could not load this vehicle's history.",
+      "totalSpent": "Spent on this car: {amount}",
+      "lastMileage": "Last mileage: {mileage}",
+      "labor": "Labor {amount}",
+      "parts": "Parts {amount}",
+      "total": "Total {amount}"
     },
     "myCars": {
       "title": "My cars",
@@ -176,7 +188,9 @@
       "removed": "Car removed."
     },
     "userMenu": {
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "currency": "Currency",
+      "currencyNote": "Amounts already logged are not converted."
     }
   }
 }

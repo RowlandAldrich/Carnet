@@ -3,7 +3,9 @@
 import { History, Pencil, Trash2 } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
+import { formatMileage, totalCost } from "@/lib/utils/format"
 import { useDict } from "@/i18n/context"
+import { useCurrency } from "@/components/dashboard/currency-context"
 import { Button } from "@/components/ui/button"
 import { DateStamp } from "@/components/brand/date-stamp"
 import { LicensePlate } from "@/components/brand/license-plate"
@@ -26,8 +28,10 @@ export function RecordCard({
   onDelete,
 }: RecordCardProps) {
   const { vehicle } = record
-  const { dict } = useDict()
+  const { dict, locale } = useDict()
+  const { format } = useCurrency()
   const r = dict.dashboard.records
+  const cost = totalCost(record.laborCost, record.partsCost)
   const c = dict.common
 
   return (
@@ -45,6 +49,23 @@ export function RecordCard({
           </div>
           <LicensePlate plate={vehicle.licensePlate} />
         </div>
+
+        {(record.mileage !== null || cost !== null) && (
+          <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm tabular-nums">
+            {record.mileage !== null && (
+              <div>
+                <dt className="sr-only">{r.colMileage}</dt>
+                <dd>{formatMileage(record.mileage, locale)}</dd>
+              </div>
+            )}
+            {cost !== null && (
+              <div>
+                <dt className="sr-only">{r.colCost}</dt>
+                <dd className="font-semibold">{format(cost)}</dd>
+              </div>
+            )}
+          </dl>
+        )}
 
         <p className="line-clamp-3 max-w-[70ch] whitespace-pre-line">{record.description}</p>
 

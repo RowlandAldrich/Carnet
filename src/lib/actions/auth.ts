@@ -3,6 +3,11 @@
 import { db } from "@/lib/db"
 import { hashPassword } from "@/lib/password"
 import { signupSchema } from "@/lib/validators/auth"
+import { getLocale } from "@/i18n/server"
+import type { Locale } from "@/i18n/types"
+
+// New accounts start with the currency that matches their language.
+const DEFAULT_CURRENCY = { hu: "HUF", ro: "RON", en: "EUR" } as const satisfies Record<Locale, string>
 
 export type ActionResult =
   | { success: true }
@@ -31,7 +36,7 @@ export async function registerUser(values: unknown): Promise<ActionResult> {
   const passwordHash = await hashPassword(password)
 
   await db.user.create({
-    data: { name, email, passwordHash },
+    data: { name, email, passwordHash, currency: DEFAULT_CURRENCY[await getLocale()] },
   })
 
   return { success: true }

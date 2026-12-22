@@ -114,7 +114,9 @@
       "noResultsDesc": "Schimbă căutarea sau șterge filtrele pentru a vedea mai multe.",
       "empty": "Nicio intrare încă",
       "emptyDesc": "Înregistrează primul service pentru a începe jurnalul. Vizitele repetate pentru același număr îi construiesc istoricul.",
-      "addRecord": "Înregistrează un service"
+      "addRecord": "Înregistrează un service",
+      "colMileage": "Km",
+      "colCost": "Cost"
     },
     "serviceForm": {
       "newTitle": "Intrare nouă",
@@ -134,7 +136,12 @@
       "descriptionPlaceholder": "Înlocuit plăcuțe frână față și discuri, schimbat lichid de frână...",
       "saveRecord": "Înregistrează service-ul",
       "added": "Service înregistrat.",
-      "updated": "Înregistrare service actualizată."
+      "updated": "Înregistrare service actualizată.",
+      "mileage": "Kilometraj",
+      "laborCost": "Manoperă ({currency})",
+      "partsCost": "Piese ({currency})",
+      "total": "Total: {amount}",
+      "optional": "Opțional"
     },
     "deleteRecord": {
       "title": "Ștergi înregistrarea service?",
@@ -151,7 +158,12 @@
       "visit": "vizită",
       "visits": "vizite",
       "clientLabel": "Client:",
-      "error": "Nu s-a putut încărca istoricul vehiculului."
+      "error": "Nu s-a putut încărca istoricul vehiculului.",
+      "totalSpent": "Cheltuit pe această mașină: {amount}",
+      "lastMileage": "Ultimul kilometraj: {mileage}",
+      "labor": "Manoperă {amount}",
+      "parts": "Piese {amount}",
+      "total": "Total {amount}"
     },
     "myCars": {
       "title": "Mașinile mele",
@@ -176,7 +188,9 @@
       "removed": "Mașină eliminată."
     },
     "userMenu": {
-      "signOut": "Deconectare"
+      "signOut": "Deconectare",
+      "currency": "Monedă",
+      "currencyNote": "Sumele deja înregistrate nu se convertesc."
     }
   }
 }

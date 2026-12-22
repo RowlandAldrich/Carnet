@@ -10,12 +10,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Currency {
+  RON
+  HUF
+  EUR
+}
+
 model User {
   id                  String               @id @default(cuid())
   email               String               @unique
   passwordHash        String
   name                String
   createdAt           DateTime             @default(now())
+  currency            Currency             @default(RON)
   vehicles            Vehicle[]
   serviceRecords      ServiceRecord[]
   ownedVehicles       OwnedVehicle[]
@@ -73,6 +80,9 @@ model ServiceRecord {
   clientName  String
   description String
   serviceDate DateTime @default(now())
+  mileage     Int? // km
+  laborCost   Int? // in the currency's minor unit (bani / fillér / cent)
+  partsCost   Int?
   createdAt   DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   vehicle     Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)

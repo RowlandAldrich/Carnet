@@ -15,3 +15,36 @@ export function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).slice(0, 2)
   return parts.map((part) => part.charAt(0).toUpperCase()).join("") || "?"
 }
+
+export type CurrencyCode = "RON" | "HUF" | "EUR"
+
+/** Amounts are stored as integers in the currency's minor unit (bani, fillér, cent). */
+export function toMinorUnits(amount: number): number {
+  return Math.round(amount * 100)
+}
+
+export function fromMinorUnits(minor: number): number {
+  return minor / 100
+}
+
+/** Formats a stored amount, e.g. "850,00 lei", "1 250 Ft", "€85.00". */
+export function formatMoney(minor: number, currency: CurrencyCode, locale: string): string {
+  const digits = currency === "HUF" ? 0 : 2
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(fromMinorUnits(minor))
+}
+
+/** Formats an odometer reading, e.g. "128 450 km". */
+export function formatMileage(km: number, locale: string): string {
+  return `${new Intl.NumberFormat(locale).format(km)} km`
+}
+
+/** Total of a record's costs in minor units, or null when no cost was logged. */
+export function totalCost(laborCost: number | null, partsCost: number | null): number | null {
+  if (laborCost === null && partsCost === null) return null
+  return (laborCost ?? 0) + (partsCost ?? 0)
+}

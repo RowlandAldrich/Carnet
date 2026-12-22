@@ -114,7 +114,9 @@
       "noResultsDesc": "Módosítsd a keresést, vagy töröld a szűrőket.",
       "empty": "Még nincs bejegyzés",
       "emptyDesc": "Rögzítsd az első szervizt a szervizkönyv elindításához. Az ugyanarra a rendszámra rögzített látogatások előzményt alkotnak.",
-      "addRecord": "Szerviz rögzítése"
+      "addRecord": "Szerviz rögzítése",
+      "colMileage": "Km",
+      "colCost": "Költség"
     },
     "serviceForm": {
       "newTitle": "Új bejegyzés",
@@ -134,7 +136,12 @@
       "descriptionPlaceholder": "Első fékbetétek és tárcsák cseréje, fékfolyadék csere...",
       "saveRecord": "Szerviz rögzítése",
       "added": "Szerviz rögzítve.",
-      "updated": "Szervizrekord frissítve."
+      "updated": "Szervizrekord frissítve.",
+      "mileage": "Km-állás",
+      "laborCost": "Munkadíj ({currency})",
+      "partsCost": "Alkatrész ({currency})",
+      "total": "Összesen: {amount}",
+      "optional": "Nem kötelező"
     },
     "deleteRecord": {
       "title": "Törlöd a szervizrekordot?",
@@ -151,7 +158,12 @@
       "visit": "látogatás",
       "visits": "látogatás",
       "clientLabel": "Ügyfél:",
-      "error": "Nem sikerült betölteni a jármű előzményeit."
+      "error": "Nem sikerült betölteni a jármű előzményeit.",
+      "totalSpent": "Erre az autóra költve: {amount}",
+      "lastMileage": "Utolsó km-állás: {mileage}",
+      "labor": "Munkadíj {amount}",
+      "parts": "Alkatrész {amount}",
+      "total": "Összesen {amount}"
     },
     "myCars": {
       "title": "Autóim",
@@ -176,7 +188,9 @@
       "removed": "Autó eltávolítva."
     },
     "userMenu": {
-      "signOut": "Kijelentkezés"
+      "signOut": "Kijelentkezés",
+      "currency": "Pénznem",
+      "currencyNote": "A már rögzített összegek nem váltódnak át."
     }
   }
 }

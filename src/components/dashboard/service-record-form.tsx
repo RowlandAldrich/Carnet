@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CalendarIcon, Loader2 } from "lucide-react"
 
@@ -9,9 +9,11 @@ import {
   serviceRecordSchema,
   type ServiceRecordInput,
 } from "@/lib/validators/service-record"
-import { formatDate } from "@/lib/utils/format"
+import { formatDate, toMinorUnits } from "@/lib/utils/format"
 import { cn } from "@/lib/utils"
 import { useDict } from "@/i18n/context"
+import { fmt } from "@/i18n/utils"
+import { useCurrency } from "@/components/dashboard/currency-context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -30,6 +32,27 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 
+/** Props for a number input whose empty state maps to `undefined`. */
+function numberInputProps(field: {
+  name: string
+  value: number | undefined
+  onChange: (value: number | undefined) => void
+  onBlur: () => void
+  ref: React.Ref<HTMLInputElement>
+}) {
+  return {
+    type: "number" as const,
+    name: field.name,
+    ref: field.ref,
+    onBlur: field.onBlur,
+    value: field.value === undefined || Number.isNaN(field.value) ? "" : field.value,
+    onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+      const next = event.target.valueAsNumber
+      field.onChange(Number.isNaN(next) ? undefined : next)
+    },
+  }
+}
+
 interface ServiceRecordFormProps {
   defaultValues: ServiceRecordInput
   submitLabel: string
@@ -47,11 +70,21 @@ export function ServiceRecordForm({
   const { dict } = useDict()
   const f = dict.dashboard.serviceForm
   const c = dict.common
+  const { currency, format } = useCurrency()
+  // Forint amounts are whole numbers in practice.
+  const costStep = currency === "HUF" ? 1 : 0.01
 
   const form = useForm<ServiceRecordInput>({
     resolver: zodResolver(serviceRecordSchema),
     defaultValues,
   })
+
+  const [laborCost, partsCost] = useWatch({
+    control: form.control,
+    name: ["laborCost", "partsCost"],
+  })
+  const hasCost = laborCost !== undefined || partsCost !== undefined
+  const total = toMinorUnits(laborCost ?? 0) + toMinorUnits(partsCost ?? 0)
 
   async function handleSubmit(values: ServiceRecordInput) {
     setIsSubmitting(true)
@@ -185,6 +218,81 @@ export function ServiceRecordForm({
             )}
           />
         </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <FormField
+            control={form.control}
+            name="mileage"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{f.mileage}</FormLabel>
+                <div className="relative">
+                  <FormControl>
+                    <Input
+                      {...numberInputProps(field)}
+                      inputMode="numeric"
+                      min={0}
+                      step={1}
+                      placeholder={f.optional}
+                      className="pr-10 tabular-nums"
+                    />
+                  </FormControl>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground"
+                  >
+                    km
+                  </span>
+                </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="laborCost"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{fmt(f.laborCost, { currency })}</FormLabel>
+                <FormControl>
+                  <Input
+                    {...numberInputProps(field)}
+                    inputMode="decimal"
+                    min={0}
+                    step={costStep}
+                    placeholder={f.optional}
+                    className="tabular-nums"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="partsCost"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{fmt(f.partsCost, { currency })}</FormLabel>
+                <FormControl>
+                  <Input
+                    {...numberInputProps(field)}
+                    inputMode="decimal"
+                    min={0}
+                    step={costStep}
+                    placeholder={f.optional}
+                    className="tabular-nums"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        {hasCost && (
+          <p className="text-right font-heading text-[20px] font-semibold tabular-nums" aria-live="polite">
+            {fmt(f.total, { amount: format(total) })}
+          </p>
+        )}
         <FormField
           control={form.control}
           name="description"

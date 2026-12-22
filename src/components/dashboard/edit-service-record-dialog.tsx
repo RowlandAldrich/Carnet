@@ -5,6 +5,7 @@ import { toast } from "sonner"
 
 import { type ServiceRecordInput } from "@/lib/validators/service-record"
 import { updateServiceRecord } from "@/lib/actions/service-records"
+import { fromMinorUnits } from "@/lib/utils/format"
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { useDict } from "@/i18n/context"
 import { ServiceRecordForm } from "@/components/dashboard/service-record-form"
@@ -31,6 +32,9 @@ function toFormValues(record: ServiceRecordWithVehicle): ServiceRecordInput {
     clientName: record.clientName,
     description: record.description,
     serviceDate: new Date(record.serviceDate),
+    mileage: record.mileage ?? undefined,
+    laborCost: record.laborCost === null ? undefined : fromMinorUnits(record.laborCost),
+    partsCost: record.partsCost === null ? undefined : fromMinorUnits(record.partsCost),
   }
 }
 

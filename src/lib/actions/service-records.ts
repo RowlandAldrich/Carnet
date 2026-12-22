@@ -6,10 +6,24 @@ import { db } from "@/lib/db"
 import { requireUser } from "@/lib/auth-utils"
 import { serviceRecordSchema } from "@/lib/validators/service-record"
 import { normalizeLicensePlate } from "@/lib/utils/license-plate"
+import { toMinorUnits } from "@/lib/utils/format"
 import {
   getVehicleWithHistory,
   type VehicleWithHistory,
 } from "@/lib/queries/vehicles"
+
+/** Empty fields are stored as null; amounts go in as minor units. */
+function costAndMileage(values: {
+  mileage?: number
+  laborCost?: number
+  partsCost?: number
+}) {
+  return {
+    mileage: values.mileage ?? null,
+    laborCost: values.laborCost === undefined ? null : toMinorUnits(values.laborCost),
+    partsCost: values.partsCost === undefined ? null : toMinorUnits(values.partsCost),
+  }
+}
 
 export type ActionResult =
   | { success: true; id?: string }
@@ -38,6 +52,9 @@ export async function createServiceRecord(
     clientName,
     description,
     serviceDate,
+    mileage,
+    laborCost,
+    partsCost,
   } = parsed.data
   const normalizedPlate = normalizeLicensePlate(licensePlate)
 
@@ -68,6 +85,7 @@ export async function createServiceRecord(
           clientName,
           description,
           serviceDate,
+          ...costAndMileage({ mileage, laborCost, partsCost }),
         },
         select: { id: true },
       })
@@ -117,6 +135,9 @@ export async function updateServiceRecord(
     clientName,
     description,
     serviceDate,
+    mileage,
+    laborCost,
+    partsCost,
   } = parsed.data
   const normalizedPlate = normalizeLicensePlate(licensePlate)
 
@@ -146,6 +167,7 @@ export async function updateServiceRecord(
           clientName,
           description,
           serviceDate,
+          ...costAndMileage({ mileage, laborCost, partsCost }),
         },
       })
     })
