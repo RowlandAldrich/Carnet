@@ -16,7 +16,9 @@
       "noAccount": "Nu ai cont?",
       "createOne": "Creează unul",
       "error": "Email sau parolă incorectă.",
-      "success": "Bun revenit!"
+      "success": "Bun revenit!",
+      "forgot": "Ai uitat parola?",
+      "resetDone": "Parolă salvată. Autentifică-te cu parola nouă."
     },
     "signup": {
       "title": "Creează-ți contul",
@@ -30,6 +32,38 @@
       "signIn": "Autentifică-te",
       "success": "Cont creat. Bun venit pe Carnet!",
       "successFallback": "Cont creat. Te rugăm să te autentifici."
+    },
+    "forgot": {
+      "title": "Cere o parolă nouă",
+      "description": "Introdu emailul cu care te-ai înregistrat și îți trimitem un link pentru a seta o parolă nouă.",
+      "email": "Email",
+      "submit": "Trimite linkul",
+      "sentTitle": "Verifică-ți emailul",
+      "sentDesc": "Dacă există un cont pentru {email}, linkul pentru parola nouă este pe drum. Linkul este valabil 1 oră. Verifică și dosarul de spam.",
+      "resend": "Trimite un link nou",
+      "resendIn": "Trimite un link nou ({s}s)",
+      "back": "Înapoi la autentificare",
+      "error": "Linkul nu a putut fi trimis. Încearcă din nou peste un minut."
+    },
+    "reset": {
+      "title": "Setează o parolă nouă",
+      "description": "Alege o parolă nouă pentru contul tău.",
+      "password": "Parolă nouă",
+      "confirmPassword": "Confirmă parola nouă",
+      "hint": "Cel puțin 8 caractere.",
+      "submit": "Salvează parola",
+      "invalidTitle": "Acest link nu mai este valabil",
+      "invalidDesc": "Linkurile de resetare sunt valabile 1 oră și pot fi folosite o singură dată. Cere unul nou.",
+      "requestNew": "Cere un link nou"
+    },
+    "email": {
+      "subject": "Setează o parolă nouă pentru Carnet",
+      "heading": "Setează o parolă nouă",
+      "intro": "Am primit o cerere de setare a unei parole noi pentru contul Carnet {email}.",
+      "button": "Setează parola nouă",
+      "linkHint": "Dacă butonul nu funcționează, deschide acest link:",
+      "expiry": "Linkul este valabil 1 oră și poate fi folosit o singură dată.",
+      "ignore": "Dacă nu tu ai cerut asta, ignoră acest email. Parola ta rămâne neschimbată."
     }
   },
   "dashboard": {

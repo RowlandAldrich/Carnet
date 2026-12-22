@@ -16,7 +16,9 @@
       "noAccount": "Nincs még fiókod?",
       "createOne": "Hozz létre egyet",
       "error": "Érvénytelen e-mail vagy jelszó.",
-      "success": "Üdvözlünk újra!"
+      "success": "Üdvözlünk újra!",
+      "forgot": "Elfelejtetted?",
+      "resetDone": "Jelszó mentve. Jelentkezz be az új jelszóval."
     },
     "signup": {
       "title": "Fiók létrehozása",
@@ -30,6 +32,38 @@
       "signIn": "Jelentkezz be",
       "success": "Fiók létrehozva. Üdvözöljük a Carnet-ben!",
       "successFallback": "Fiók létrehozva. Kérjük, jelentkezz be."
+    },
+    "forgot": {
+      "title": "Új jelszó kérése",
+      "description": "Add meg az e-mail-címet, amellyel regisztráltál, és küldünk egy linket az új jelszó beállításához.",
+      "email": "E-mail",
+      "submit": "Link küldése",
+      "sentTitle": "Nézd meg a postafiókod",
+      "sentDesc": "Ha van fiók a(z) {email} címmel, elküldtük rá a linket. A link 1 óráig érvényes. Nézd meg a spam mappát is.",
+      "resend": "Új link küldése",
+      "resendIn": "Új link küldése ({s} mp)",
+      "back": "Vissza a bejelentkezéshez",
+      "error": "A linket nem sikerült elküldeni. Próbáld újra egy perc múlva."
+    },
+    "reset": {
+      "title": "Új jelszó beállítása",
+      "description": "Válassz új jelszót a fiókodhoz.",
+      "password": "Új jelszó",
+      "confirmPassword": "Új jelszó megerősítése",
+      "hint": "Legalább 8 karakter.",
+      "submit": "Jelszó mentése",
+      "invalidTitle": "Ez a link már nem érvényes",
+      "invalidDesc": "A visszaállító link 1 óráig érvényes, és csak egyszer használható. Kérj újat.",
+      "requestNew": "Új link kérése"
+    },
+    "email": {
+      "subject": "Új jelszó beállítása a Carnetben",
+      "heading": "Új jelszó beállítása",
+      "intro": "Új jelszó beállítását kérték a(z) {email} Carnet-fiókhoz.",
+      "button": "Új jelszó beállítása",
+      "linkHint": "Ha a gomb nem működik, nyisd meg ezt a linket:",
+      "expiry": "A link 1 óráig érvényes, és csak egyszer használható.",
+      "ignore": "Ha nem te kérted, hagyd figyelmen kívül ezt a levelet. A jelszavad nem változik."
     }
   },
   "dashboard": {

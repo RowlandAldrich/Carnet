@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { useForm } from "react-hook-form"
@@ -30,11 +30,21 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 
-export function LoginForm() {
+export function LoginForm({ resetDone = false }: { resetDone?: boolean }) {
   const router = useRouter()
   const { dict } = useDict()
   const t = dict.auth.login
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Arriving from a successful password reset. The ref keeps the toast to one
+  // even when effects run twice in development.
+  const resetToastShown = useRef(false)
+  useEffect(() => {
+    if (!resetDone || resetToastShown.current) return
+    resetToastShown.current = true
+    toast.success(t.resetDone)
+    router.replace("/login", { scroll: false })
+  }, [resetDone, router, t.resetDone])
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -95,7 +105,7 @@ export function LoginForm() {
               control={form.control}
               name="password"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="relative">
                   <FormLabel>{t.password}</FormLabel>
                   <FormControl>
                     <Input
@@ -105,6 +115,13 @@ export function LoginForm() {
                       {...field}
                     />
                   </FormControl>
+                  {/* Sits beside the label, but follows the field in Tab order. */}
+                  <Link
+                    href="/forgot-password"
+                    className="absolute top-0 right-0 text-[13px] leading-none font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    {t.forgot}
+                  </Link>
                   <FormMessage />
                 </FormItem>
               )}

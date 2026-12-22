@@ -1,15 +1,12 @@
 "use server"
 
-import bcrypt from "bcryptjs"
-
 import { db } from "@/lib/db"
+import { hashPassword } from "@/lib/password"
 import { signupSchema } from "@/lib/validators/auth"
 
 export type ActionResult =
   | { success: true }
   | { success: false; error: string }
-
-const PASSWORD_SALT_ROUNDS = 12
 
 /**
  * Registers a new mechanic account. Validates input, enforces unique email,
@@ -31,7 +28,7 @@ export async function registerUser(values: unknown): Promise<ActionResult> {
     }
   }
 
-  const passwordHash = await bcrypt.hash(password, PASSWORD_SALT_ROUNDS)
+  const passwordHash = await hashPassword(password)
 
   await db.user.create({
     data: { name, email, passwordHash },

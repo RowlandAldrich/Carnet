@@ -16,7 +16,9 @@
       "noAccount": "Don't have an account?",
       "createOne": "Create one",
       "error": "Invalid email or password.",
-      "success": "Welcome back!"
+      "success": "Welcome back!",
+      "forgot": "Forgot password?",
+      "resetDone": "Password saved. Sign in with your new password."
     },
     "signup": {
       "title": "Create your account",
@@ -30,6 +32,38 @@
       "signIn": "Sign in",
       "success": "Account created. Welcome to Carnet!",
       "successFallback": "Account created. Please sign in."
+    },
+    "forgot": {
+      "title": "Request a new password",
+      "description": "Enter the email you signed up with and we will send you a link to set a new password.",
+      "email": "Email",
+      "submit": "Send link",
+      "sentTitle": "Check your inbox",
+      "sentDesc": "If an account exists for {email}, a link to set a new password is on its way. The link works for 1 hour. Check your spam folder too.",
+      "resend": "Send a new link",
+      "resendIn": "Send a new link ({s}s)",
+      "back": "Back to sign in",
+      "error": "The link could not be sent. Try again in a minute."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "description": "Choose a new password for your account.",
+      "password": "New password",
+      "confirmPassword": "Confirm new password",
+      "hint": "At least 8 characters.",
+      "submit": "Save password",
+      "invalidTitle": "This link is no longer valid",
+      "invalidDesc": "Password reset links work for 1 hour and can be used once. Request a new one.",
+      "requestNew": "Request a new link"
+    },
+    "email": {
+      "subject": "Set a new password for Carnet",
+      "heading": "Set a new password",
+      "intro": "We received a request to set a new password for the Carnet account {email}.",
+      "button": "Set a new password",
+      "linkHint": "If the button does not work, open this link:",
+      "expiry": "The link works for 1 hour and can be used once.",
+      "ignore": "If you did not ask for this, ignore this email. Your password stays the same."
     }
   },
   "dashboard": {

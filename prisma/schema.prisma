@@ -11,14 +11,28 @@ datasource db {
 }
 
 model User {
-  id             String          @id @default(cuid())
-  email          String          @unique
-  passwordHash   String
-  name           String
-  createdAt      DateTime        @default(now())
-  vehicles       Vehicle[]
-  serviceRecords ServiceRecord[]
-  ownedVehicles  OwnedVehicle[]
+  id                  String               @id @default(cuid())
+  email               String               @unique
+  passwordHash        String
+  name                String
+  createdAt           DateTime             @default(now())
+  vehicles            Vehicle[]
+  serviceRecords      ServiceRecord[]
+  ownedVehicles       OwnedVehicle[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+// One-time password reset links. Only a SHA-256 hash of the token is stored.
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model OwnedVehicle {

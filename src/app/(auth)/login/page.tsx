@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: "Sign in - Carnet",
 }
 
-export default function LoginPage() {
-  return <LoginForm />
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const { reset } = await searchParams
+  return <LoginForm resetDone={reset === "1"} />
 }
