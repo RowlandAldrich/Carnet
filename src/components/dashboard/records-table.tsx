@@ -3,10 +3,10 @@
 import { History, Pencil, Trash2 } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
-import { formatDate } from "@/lib/utils/format"
 import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { DateStamp } from "@/components/brand/date-stamp"
+import { LicensePlate } from "@/components/brand/license-plate"
 import {
   Table,
   TableBody,
@@ -18,6 +18,7 @@ import {
 
 interface RecordsTableProps {
   records: ServiceRecordWithVehicle[]
+  justLoggedId?: string | null
   onViewHistory: (vehicleId: string) => void
   onEdit: (record: ServiceRecordWithVehicle) => void
   onDelete: (record: ServiceRecordWithVehicle) => void
@@ -25,6 +26,7 @@ interface RecordsTableProps {
 
 export function RecordsTable({
   records,
+  justLoggedId,
   onViewHistory,
   onEdit,
   onDelete,
@@ -34,23 +36,29 @@ export function RecordsTable({
   const c = dict.common
 
   return (
-    <div className="rounded-lg border">
+    <div>
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="hover:bg-transparent">
+            <TableHead className="w-20">{r.colDate}</TableHead>
             <TableHead>{r.colVehicle}</TableHead>
             <TableHead>{r.colPlate}</TableHead>
             <TableHead>{r.colClient}</TableHead>
-            <TableHead>{r.colDate}</TableHead>
             <TableHead>{r.colWork}</TableHead>
             <TableHead className="text-right">{r.colActions}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {records.map((record) => (
-            <TableRow key={record.id}>
+            <TableRow key={record.id} className="hover:bg-muted/40">
+              <TableCell className="py-3">
+                <DateStamp
+                  date={record.serviceDate}
+                  animate={record.id === justLoggedId}
+                />
+              </TableCell>
               <TableCell>
-                <div className="font-medium">
+                <div className="font-heading text-[18px] font-semibold">
                   {record.vehicle.make} {record.vehicle.model}
                 </div>
                 <div className="text-xs text-muted-foreground">
@@ -58,16 +66,11 @@ export function RecordsTable({
                 </div>
               </TableCell>
               <TableCell>
-                <Badge variant="secondary" className="font-mono">
-                  {record.vehicle.licensePlate}
-                </Badge>
+                <LicensePlate plate={record.vehicle.licensePlate} size="sm" />
               </TableCell>
               <TableCell>{record.clientName}</TableCell>
-              <TableCell className="whitespace-nowrap">
-                {formatDate(record.serviceDate)}
-              </TableCell>
-              <TableCell className="max-w-xs">
-                <span className="line-clamp-2 text-sm">
+              <TableCell className="max-w-sm whitespace-normal">
+                <span className="line-clamp-2">
                   {record.description}
                 </span>
               </TableCell>
@@ -76,7 +79,7 @@ export function RecordsTable({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-8 px-2 text-primary hover:text-primary"
+                    className="text-primary hover:text-primary"
                     onClick={() => onViewHistory(record.vehicle.id)}
                   >
                     <History className="h-4 w-4" />
@@ -85,16 +88,15 @@ export function RecordsTable({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-8 px-2"
                     onClick={() => onEdit(record)}
                   >
                     <Pencil className="h-4 w-4" />
                     {c.edit}
                   </Button>
                   <Button
-                    variant="destructive"
+                    variant="ghost"
                     size="sm"
-                    className="h-8 px-2"
+                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                     onClick={() => onDelete(record)}
                   >
                     <Trash2 className="h-4 w-4" />

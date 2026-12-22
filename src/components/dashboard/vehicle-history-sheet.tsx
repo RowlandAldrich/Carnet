@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/sheet"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Separator } from "@/components/ui/separator"
+import { LicensePlate } from "@/components/brand/license-plate"
 
 interface VehicleHistorySheetProps {
   vehicleId: string | null
@@ -64,7 +64,7 @@ export function VehicleHistorySheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="w-full gap-0 overflow-y-auto sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="flex items-center gap-2">
+          <SheetTitle className="flex items-center gap-2 font-heading text-[25px] font-bold">
             <History className="h-5 w-5 text-primary" />
             {h.title}
           </SheetTitle>
@@ -76,14 +76,13 @@ export function VehicleHistorySheet({
 
           {!isLoading && vehicle && (
             <>
-              <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
+              <div className="space-y-3 border-b pb-5">
+                <LicensePlate plate={vehicle.licensePlate} />
                 <div>
-                  <p className="text-lg font-semibold">
+                  <p className="font-heading text-[20px] font-semibold">
                     {vehicle.make} {vehicle.model}
                   </p>
-                  <p className="text-sm text-muted-foreground">
-                    {vehicle.year} &middot; {vehicle.licensePlate}
-                  </p>
+                  <p className="text-sm text-muted-foreground">{vehicle.year}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="secondary" className="gap-1">
@@ -99,28 +98,24 @@ export function VehicleHistorySheet({
                 </div>
               </div>
 
-              <div className="space-y-4">
-                {vehicle.serviceRecords.map((record, index) => (
-                  <div key={record.id} className="relative pl-5">
-                    <span className="absolute left-0 top-1.5 h-2 w-2 rounded-full bg-primary" />
-                    {index < vehicle.serviceRecords.length - 1 && (
-                      <span className="absolute left-[3.5px] top-4 h-full w-px bg-border" />
-                    )}
-                    <p className="text-sm font-medium">
+              {/* A real sequence, newest first: stamp dots on a rail. */}
+              <ol className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[5px] before:w-px before:bg-stamp/40">
+                {vehicle.serviceRecords.map((record) => (
+                  <li key={record.id} className="relative pl-7">
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1.5 left-0 h-[11px] w-[11px] rounded-full border-2 border-stamp bg-card"
+                    />
+                    <p className="font-heading text-[17px] font-semibold text-stamp">
                       {formatDate(record.serviceDate)}
                     </p>
                     <p className="text-sm text-muted-foreground">
                       {h.clientLabel} {record.clientName}
                     </p>
-                    <p className="mt-1 whitespace-pre-wrap text-sm">
-                      {record.description}
-                    </p>
-                    {index < vehicle.serviceRecords.length - 1 && (
-                      <Separator className="mt-4" />
-                    )}
-                  </div>
+                    <p className="mt-1 whitespace-pre-wrap">{record.description}</p>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </>
           )}
 

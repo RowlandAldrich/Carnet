@@ -2,10 +2,11 @@
 
 import { useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { ClipboardList, SearchX } from "lucide-react"
+import { NotebookPen, SearchX } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { useDict } from "@/i18n/context"
+import { Button } from "@/components/ui/button"
 import { RecordsToolbar } from "@/components/dashboard/records-toolbar"
 import { RecordCard } from "@/components/dashboard/record-card"
 import { RecordsTable } from "@/components/dashboard/records-table"
@@ -16,12 +17,14 @@ import { DeleteServiceRecordDialog } from "@/components/dashboard/delete-service
 interface RecordsOverviewProps {
   records: ServiceRecordWithVehicle[]
   makes: string[]
+  justLoggedId?: string | null
   onAddRecord?: () => void
 }
 
 export function RecordsOverview({
   records,
   makes,
+  justLoggedId,
   onAddRecord,
 }: RecordsOverviewProps) {
   const searchParams = useSearchParams()
@@ -69,7 +72,7 @@ export function RecordsOverview({
           />
         ) : (
           <EmptyState
-            icon={<ClipboardList className="h-6 w-6" />}
+            icon={<NotebookPen className="h-6 w-6" />}
             title={r.empty}
             description={r.emptyDesc}
             actionLabel={r.addRecord}
@@ -78,11 +81,12 @@ export function RecordsOverview({
         )
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
+          <div className="divide-y lg:hidden">
             {records.map((record) => (
               <RecordCard
                 key={record.id}
                 record={record}
+                justLogged={record.id === justLoggedId}
                 onViewHistory={handleViewHistory}
                 onEdit={handleEdit}
                 onDelete={handleDelete}
@@ -92,6 +96,7 @@ export function RecordsOverview({
           <div className="hidden lg:block">
             <RecordsTable
               records={records}
+              justLoggedId={justLoggedId}
               onViewHistory={handleViewHistory}
               onEdit={handleEdit}
               onDelete={handleDelete}
@@ -129,19 +134,14 @@ interface EmptyStateProps {
 
 function EmptyState({ icon, title, description, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-16 text-center">
-      <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-        {icon}
-      </span>
-      <h3 className="text-lg font-medium">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
+    <div className="ruled-paper flex flex-col items-start rounded-[3px] border border-dashed px-6 py-12 sm:px-10">
+      <span className="mb-3 text-muted-foreground">{icon}</span>
+      <h3 className="text-[25px] font-bold">{title}</h3>
+      <p className="mt-1 max-w-md text-muted-foreground">{description}</p>
       {actionLabel && onAction && (
-        <button
-          onClick={onAction}
-          className="mt-4 text-sm font-medium text-primary hover:underline"
-        >
+        <Button onClick={onAction} className="mt-5">
           {actionLabel}
-        </button>
+        </Button>
       )}
     </div>
   )

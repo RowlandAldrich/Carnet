@@ -34,16 +34,29 @@
   },
   "dashboard": {
     "welcome": "Welcome back, {name}",
-    "overview": "Here's an overview of your service records.",
     "tabs": {
-      "records": "All records",
-      "new": "New record",
+      "records": "Logbook",
+      "new": "New entry",
       "myCars": "My cars"
     },
     "summary": {
-      "records": "Service records",
-      "vehicles": "Vehicles",
-      "clients": "Clients"
+      "entries": {
+        "one": "{n} entry",
+        "few": "{n} entries",
+        "other": "{n} entries"
+      },
+      "vehicles": {
+        "one": "{n} vehicle",
+        "few": "{n} vehicles",
+        "other": "{n} vehicles"
+      },
+      "clients": {
+        "one": "{n} client",
+        "few": "{n} clients",
+        "other": "{n} clients"
+      },
+      "sentence": "{entries} for {vehicles} and {clients}.",
+      "none": "Your logbook is empty. Log a service to start it."
     },
     "records": {
       "searchPlaceholder": "Search make, model, plate, client, or work...",
@@ -63,14 +76,14 @@
       "colActions": "Actions",
       "view": "View",
       "viewHistory": "View history",
-      "noResults": "No matching records",
-      "noResultsDesc": "Try adjusting your search or filters.",
-      "empty": "No service records yet",
-      "emptyDesc": "Add your first service record to start building work history.",
-      "addRecord": "Add a record"
+      "noResults": "No entries match",
+      "noResultsDesc": "Change the search or clear the filters to see more.",
+      "empty": "No entries yet",
+      "emptyDesc": "Log the first service to start the logbook. Repeat visits to the same plate build its history.",
+      "addRecord": "Log a service"
     },
     "serviceForm": {
-      "newTitle": "New service record",
+      "newTitle": "New entry",
       "newDescription": "Log the work performed. Vehicles are matched by license plate, so repeat visits build a full history automatically.",
       "editTitle": "Edit service record",
       "editDescription": "Update the vehicle, client, or work details. Changing the license plate re-matches the record to the corresponding vehicle.",
@@ -85,8 +98,8 @@
       "modelPlaceholder": "Camry",
       "clientPlaceholder": "Jane Doe",
       "descriptionPlaceholder": "Replaced front brake pads and rotors, flushed brake fluid...",
-      "saveRecord": "Save record",
-      "added": "Service record added.",
+      "saveRecord": "Log service",
+      "added": "Service logged.",
       "updated": "Service record updated."
     },
     "deleteRecord": {
@@ -111,7 +124,7 @@
       "subtitle": "Your household vehicles.",
       "addCar": "Add a car",
       "empty": "No cars yet",
-      "emptyDesc": "Add your household vehicles to keep them in one place.",
+      "emptyDesc": "Add your household cars by plate to keep them in one place.",
       "formTitle": "Add a car",
       "formDescription": "Register one of your household vehicles.",
       "editTitle": "Edit car",

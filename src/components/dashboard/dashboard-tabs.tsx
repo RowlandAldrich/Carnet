@@ -17,37 +17,50 @@ interface DashboardTabsProps {
   ownedVehicles: OwnedVehicle[]
 }
 
+// Binder index tabs: the active tab joins the sheet below it.
+const triggerClass =
+  "-mb-px h-auto flex-none rounded-t-[4px] rounded-b-none border border-transparent px-3 py-2 font-heading text-[17px] font-semibold sm:px-4 data-active:border-border data-active:border-b-card data-active:bg-card data-active:shadow-none! dark:data-active:border-border dark:data-active:border-b-card dark:data-active:bg-card"
+
+const sheetClass = "rounded-b-[3px] border border-t-0 bg-card p-4 sm:p-6"
+
 export function DashboardTabs({ records, makes, ownedVehicles }: DashboardTabsProps) {
   const [tab, setTab] = useState("records")
+  const [justLoggedId, setJustLoggedId] = useState<string | null>(null)
   const { dict } = useDict()
 
   return (
-    <Tabs value={tab} onValueChange={setTab} className="space-y-5">
-      <TabsList>
-        <TabsTrigger value="records">
+    <Tabs value={tab} onValueChange={setTab} className="gap-0">
+      <TabsList className="w-full justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-none border-b bg-transparent p-0 group-data-horizontal/tabs:h-auto">
+        <TabsTrigger value="records" className={triggerClass}>
           <ClipboardList className="h-4 w-4" />
           {dict.dashboard.tabs.records}
         </TabsTrigger>
-        <TabsTrigger value="new">
+        <TabsTrigger value="new" className={triggerClass}>
           <Plus className="h-4 w-4" />
           {dict.dashboard.tabs.new}
         </TabsTrigger>
-        <TabsTrigger value="mycars">
+        <TabsTrigger value="mycars" className={triggerClass}>
           <Car className="h-4 w-4" />
           {dict.dashboard.tabs.myCars}
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="records">
+      <TabsContent value="records" className={sheetClass}>
         <RecordsOverview
           records={records}
           makes={makes}
+          justLoggedId={justLoggedId}
           onAddRecord={() => setTab("new")}
         />
       </TabsContent>
-      <TabsContent value="new">
-        <NewServiceRecordForm onCreated={() => setTab("records")} />
+      <TabsContent value="new" className={sheetClass}>
+        <NewServiceRecordForm
+          onCreated={(id) => {
+            setJustLoggedId(id ?? null)
+            setTab("records")
+          }}
+        />
       </TabsContent>
-      <TabsContent value="mycars">
+      <TabsContent value="mycars" className={sheetClass}>
         <MyCarsTab vehicles={ownedVehicles} />
       </TabsContent>
     </Tabs>

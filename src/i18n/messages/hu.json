@@ -34,16 +34,29 @@
   },
   "dashboard": {
     "welcome": "Üdvözlünk újra, {name}",
-    "overview": "Íme a szervizrekordok áttekintése.",
     "tabs": {
-      "records": "Összes rekord",
-      "new": "Új rekord",
+      "records": "Szervizkönyv",
+      "new": "Új bejegyzés",
       "myCars": "Autóim"
     },
     "summary": {
-      "records": "Szervizrekordok",
-      "vehicles": "Járművek",
-      "clients": "Ügyfelek"
+      "entries": {
+        "one": "{n} bejegyzés",
+        "few": "{n} bejegyzés",
+        "other": "{n} bejegyzés"
+      },
+      "vehicles": {
+        "one": "{n} járműhöz",
+        "few": "{n} járműhöz",
+        "other": "{n} járműhöz"
+      },
+      "clients": {
+        "one": "{n} ügyfélhez",
+        "few": "{n} ügyfélhez",
+        "other": "{n} ügyfélhez"
+      },
+      "sentence": "{entries} {vehicles} és {clients}.",
+      "none": "A szervizkönyv üres. Rögzíts egy szervizt az elindításához."
     },
     "records": {
       "searchPlaceholder": "Keresés: gyártó, modell, rendszám, ügyfél vagy munka...",
@@ -63,14 +76,14 @@
       "colActions": "Műveletek",
       "view": "Megtekintés",
       "viewHistory": "Előzmények",
-      "noResults": "Nincs egyező rekord",
-      "noResultsDesc": "Próbáld módosítani a keresést vagy a szűrőket.",
-      "empty": "Még nincs szervizrekord",
-      "emptyDesc": "Add hozzá az első szervizrekordot a munkaelőzmények felépítéséhez.",
-      "addRecord": "Rekord hozzáadása"
+      "noResults": "Nincs egyező bejegyzés",
+      "noResultsDesc": "Módosítsd a keresést, vagy töröld a szűrőket.",
+      "empty": "Még nincs bejegyzés",
+      "emptyDesc": "Rögzítsd az első szervizt a szervizkönyv elindításához. Az ugyanarra a rendszámra rögzített látogatások előzményt alkotnak.",
+      "addRecord": "Szerviz rögzítése"
     },
     "serviceForm": {
-      "newTitle": "Új szervizrekord",
+      "newTitle": "Új bejegyzés",
       "newDescription": "Rögzítsd az elvégzett munkákat. A járművek rendszám alapján azonosítódnak, így az ismételt látogatások automatikusan teljes előzményt alkotnak.",
       "editTitle": "Szervizrekord szerkesztése",
       "editDescription": "Frissítsd a jármű, ügyfél vagy munkák adatait. A rendszám módosítása újra hozzárendeli a rekordot a megfelelő járműhöz.",
@@ -85,8 +98,8 @@
       "modelPlaceholder": "Astra",
       "clientPlaceholder": "Kovács János",
       "descriptionPlaceholder": "Első fékbetétek és tárcsák cseréje, fékfolyadék csere...",
-      "saveRecord": "Rekord mentése",
-      "added": "Szervizrekord hozzáadva.",
+      "saveRecord": "Szerviz rögzítése",
+      "added": "Szerviz rögzítve.",
       "updated": "Szervizrekord frissítve."
     },
     "deleteRecord": {
@@ -111,7 +124,7 @@
       "subtitle": "Háztartásod járművei.",
       "addCar": "Autó hozzáadása",
       "empty": "Még nincs autó",
-      "emptyDesc": "Add hozzá háztartásod járműveit, hogy egy helyen tarthasd őket.",
+      "emptyDesc": "Add hozzá háztartásod autóit rendszám szerint, hogy egy helyen legyenek.",
       "formTitle": "Autó hozzáadása",
       "formDescription": "Regisztrálj egy háztartásbeli járművet.",
       "editTitle": "Autó szerkesztése",

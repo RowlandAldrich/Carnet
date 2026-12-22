@@ -1,49 +1,34 @@
 "use client"
 
-import { Car, ClipboardList, Users } from "lucide-react"
-
-import { Card, CardContent } from "@/components/ui/card"
 import type { RecordsSummary } from "@/lib/queries/service-records"
 import { useDict } from "@/i18n/context"
+import { fmt } from "@/i18n/utils"
 
+type PluralForms = { one: string; few: string; other: string }
+
+/** One quiet sentence instead of stat tiles: "48 entries for 31 vehicles and 27 clients." */
 export function SummaryCards({ summary }: { summary: RecordsSummary }) {
-  const { dict } = useDict()
+  const { dict, locale } = useDict()
+  const s = dict.dashboard.summary
+  const rules = new Intl.PluralRules(locale)
 
-  const items = [
-    {
-      key: "totalRecords" as const,
-      label: dict.dashboard.summary.records,
-      icon: ClipboardList,
-    },
-    {
-      key: "totalVehicles" as const,
-      label: dict.dashboard.summary.vehicles,
-      icon: Car,
-    },
-    {
-      key: "totalClients" as const,
-      label: dict.dashboard.summary.clients,
-      icon: Users,
-    },
-  ]
+  function count(n: number, forms: PluralForms) {
+    const category = rules.select(n)
+    const form = category === "one" || category === "few" ? forms[category] : forms.other
+    return fmt(form, { n: new Intl.NumberFormat(locale).format(n) })
+  }
+
+  if (summary.totalRecords === 0) {
+    return <p className="text-muted-foreground">{s.none}</p>
+  }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      {items.map(({ key, label, icon: Icon }) => (
-        <Card key={key}>
-          <CardContent className="flex items-center gap-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Icon className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-2xl font-semibold leading-none">
-                {summary[key]}
-              </p>
-              <p className="text-sm text-muted-foreground">{label}</p>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
-    </div>
+    <p className="text-muted-foreground">
+      {fmt(s.sentence, {
+        entries: count(summary.totalRecords, s.entries),
+        vehicles: count(summary.totalVehicles, s.vehicles),
+        clients: count(summary.totalClients, s.clients),
+      })}
+    </p>
   )
 }

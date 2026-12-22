@@ -76,9 +76,9 @@ export function SignupForm() {
   }
 
   return (
-    <Card className="shadow-sm">
+    <Card className="py-6 [--card-spacing:--spacing(6)]">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl">{t.title}</CardTitle>
+        <CardTitle className="text-[31px] font-bold">{t.title}</CardTitle>
         <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent>
@@ -172,7 +172,7 @@ export function SignupForm() {
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
           {t.submit}
         </Button>
-        <p className="text-center text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {t.hasAccount}{" "}
           <Link
             href="/login"

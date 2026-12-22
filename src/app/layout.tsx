@@ -1,19 +1,23 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Atkinson_Hyperlegible, Barlow_Condensed } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "@/components/ui/sonner"
 import { Providers } from "@/components/providers"
 import { DictProvider } from "@/i18n/context"
 import { getServerDict } from "@/i18n/server"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Body: high legibility for phones in the workshop and for car owners alike.
+const bodyFont = Atkinson_Hyperlegible({
+  variable: "--font-body",
+  weight: ["400", "700"],
+  subsets: ["latin", "latin-ext"],
 })
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Display: road-sign lettering for headings, plates and date stamps.
+const displayFont = Barlow_Condensed({
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
+  subsets: ["latin", "latin-ext"],
 })
 
 export const metadata: Metadata = {
@@ -32,7 +36,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

@@ -55,21 +55,19 @@ export default async function DashboardPage({
   const firstName = (user.name ?? "there").split(" ")[0]
 
   return (
-    <div className="flex min-h-screen flex-col bg-muted/40">
+    <div className="flex min-h-screen flex-col bg-background">
       <DashboardHeader
         name={user.name ?? "Mechanic"}
         email={user.email ?? ""}
         locale={locale}
       />
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+        <div className="space-y-2">
+          <h1 className="text-[31px] font-bold sm:text-[39px]">
             {fmt(dict.dashboard.welcome, { name: firstName })}
           </h1>
-          <p className="text-muted-foreground">{dict.dashboard.overview}</p>
+          <SummaryCards summary={summary} />
         </div>
-
-        <SummaryCards summary={summary} />
 
         <DashboardTabs records={records} makes={makes} ownedVehicles={ownedVehicles} />
       </main>

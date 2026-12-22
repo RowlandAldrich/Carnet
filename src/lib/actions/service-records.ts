@@ -12,7 +12,7 @@ import {
 } from "@/lib/queries/vehicles"
 
 export type ActionResult =
-  | { success: true }
+  | { success: true; id?: string }
   | { success: false; error: string }
 
 /**
@@ -41,8 +41,9 @@ export async function createServiceRecord(
   } = parsed.data
   const normalizedPlate = normalizeLicensePlate(licensePlate)
 
+  let createdId: string
   try {
-    await db.$transaction(async (tx) => {
+    createdId = await db.$transaction(async (tx) => {
       const vehicle = await tx.vehicle.upsert({
         where: {
           userId_licensePlate: {
@@ -60,7 +61,7 @@ export async function createServiceRecord(
         },
       })
 
-      await tx.serviceRecord.create({
+      const record = await tx.serviceRecord.create({
         data: {
           userId: user.id,
           vehicleId: vehicle.id,
@@ -68,7 +69,9 @@ export async function createServiceRecord(
           description,
           serviceDate,
         },
+        select: { id: true },
       })
+      return record.id
     })
   } catch {
     return {
@@ -78,7 +81,7 @@ export async function createServiceRecord(
   }
 
   revalidatePath("/dashboard")
-  return { success: true }
+  return { success: true, id: createdId }
 }
 
 /**

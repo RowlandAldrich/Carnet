@@ -7,9 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --color-stamp: var(--stamp);
+  --color-plate-band: var(--plate-band);
+  --color-plate-field: var(--plate-field);
+  --color-plate-ink: var(--plate-ink);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,72 +52,82 @@
 }
 
 :root {
-  --background: oklch(0.965 0.012 262);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(0.99 0.004 262);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(0.99 0.004 262);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.546 0.245 262.881);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.948 0.018 262);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.948 0.018 262);
-  --muted-foreground: oklch(0.5 0.02 262);
-  --accent: oklch(0.97 0.01 262);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.606 0.018 262);
-  --input: oklch(0.606 0.018 262);
-  --ring: oklch(0.546 0.245 262.881);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.978 0.008 262);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.546 0.245 262.881);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.948 0.018 262);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.906 0.018 262);
-  --sidebar-ring: oklch(0.708 0.02 262);
+  /* Workshop logbook — ledger paper */
+  --background: #eef1ec;
+  --foreground: #1c2430;
+  --card: #f8faf6;
+  --card-foreground: #1c2430;
+  --popover: #f8faf6;
+  --popover-foreground: #1c2430;
+  --primary: #2f5d50;
+  --primary-foreground: #f8faf6;
+  --secondary: #e1e7df;
+  --secondary-foreground: #1c2430;
+  --muted: #e1e7df;
+  --muted-foreground: #56616a;
+  --accent: #e1e7df;
+  --accent-foreground: #1c2430;
+  --destructive: #b3412e;
+  --border: #c5cec4;
+  --input: #97a396;
+  --ring: #2f5d50;
+  --stamp: #4b3f8f;
+  --plate-band: #003399;
+  --plate-field: #ffffff;
+  --plate-ink: #111827;
+  --chart-1: #2f5d50;
+  --chart-2: #4b3f8f;
+  --chart-3: #6f8f84;
+  --chart-4: #97a396;
+  --chart-5: #c5cec4;
+  --radius: 0.5rem;
+  --sidebar: #f8faf6;
+  --sidebar-foreground: #1c2430;
+  --sidebar-primary: #2f5d50;
+  --sidebar-primary-foreground: #f8faf6;
+  --sidebar-accent: #e1e7df;
+  --sidebar-accent-foreground: #1c2430;
+  --sidebar-border: #c5cec4;
+  --sidebar-ring: #2f5d50;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.623 0.214 259.815);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0.02 262);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.623 0.214 259.815);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Garage at night — deep blue-grey */
+  --background: #121a26;
+  --foreground: #e4e9f0;
+  --card: #1a2433;
+  --card-foreground: #e4e9f0;
+  --popover: #1a2433;
+  --popover-foreground: #e4e9f0;
+  --primary: #6fa593;
+  --primary-foreground: #0f1722;
+  --secondary: #233044;
+  --secondary-foreground: #e4e9f0;
+  --muted: #233044;
+  --muted-foreground: #a4afbf;
+  --accent: #233044;
+  --accent-foreground: #e4e9f0;
+  --destructive: #e57a64;
+  --border: #2d3b50;
+  --input: #4a5a72;
+  --ring: #6fa593;
+  --stamp: #a79ee6;
+  --plate-band: #003399;
+  --plate-field: #f4f5f2;
+  --plate-ink: #111827;
+  --chart-1: #6fa593;
+  --chart-2: #a79ee6;
+  --chart-3: #4a7a6b;
+  --chart-4: #4a5a72;
+  --chart-5: #2d3b50;
+  --sidebar: #1a2433;
+  --sidebar-foreground: #e4e9f0;
+  --sidebar-primary: #6fa593;
+  --sidebar-primary-foreground: #0f1722;
+  --sidebar-accent: #233044;
+  --sidebar-accent-foreground: #e4e9f0;
+  --sidebar-border: #2d3b50;
+  --sidebar-ring: #6fa593;
 }
 
 @layer base {
@@ -126,5 +139,52 @@
   }
   html {
     @apply font-sans;
+  }
+  body {
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+  :focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+/* Faint ruled lines, like the pages of a service book. */
+.ruled-paper {
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in oklab, var(--border) 45%, transparent) 31px,
+    color-mix(in oklab, var(--border) 45%, transparent) 32px
+  );
+}
+
+/* The one orchestrated moment: a fresh entry's date stamp lands. */
+@keyframes stamp-land {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-9deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-land {
+    animation: stamp-land 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   }
 }

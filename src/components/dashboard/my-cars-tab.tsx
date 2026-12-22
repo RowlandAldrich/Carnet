@@ -36,10 +36,10 @@ export function MyCarsTab({ vehicles }: MyCarsTabProps) {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">{m.title}</h2>
-          <p className="text-sm text-muted-foreground">{m.subtitle}</p>
+          <h2 className="text-[25px] font-bold">{m.title}</h2>
+          <p className="text-muted-foreground">{m.subtitle}</p>
         </div>
         {!showAdd && (
           <Button onClick={() => setShowAdd(true)}>
@@ -57,23 +57,16 @@ export function MyCarsTab({ vehicles }: MyCarsTabProps) {
       )}
 
       {vehicles.length === 0 && !showAdd ? (
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-16 text-center">
-          <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <Car className="h-6 w-6" />
-          </span>
-          <h3 className="text-lg font-medium">{m.empty}</h3>
-          <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-            {m.emptyDesc}
-          </p>
-          <button
-            onClick={() => setShowAdd(true)}
-            className="mt-4 text-sm font-medium text-primary hover:underline"
-          >
+        <div className="ruled-paper flex flex-col items-start rounded-[3px] border border-dashed px-6 py-12 sm:px-10">
+          <Car className="mb-3 h-6 w-6 text-muted-foreground" />
+          <h3 className="text-[25px] font-bold">{m.empty}</h3>
+          <p className="mt-1 max-w-md text-muted-foreground">{m.emptyDesc}</p>
+          <Button onClick={() => setShowAdd(true)} className="mt-5">
             {m.addCar}
-          </button>
+          </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="divide-y">
           {vehicles.map((vehicle) => (
             <CarCard
               key={vehicle.id}
@@ -82,7 +75,7 @@ export function MyCarsTab({ vehicles }: MyCarsTabProps) {
               onDelete={handleDelete}
             />
           ))}
-        </div>
+        </ul>
       )}
 
       <EditCarDialog vehicle={editing} open={editOpen} onOpenChange={setEditOpen} />

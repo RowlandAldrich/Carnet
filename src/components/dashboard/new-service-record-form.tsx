@@ -7,16 +7,9 @@ import { type ServiceRecordInput } from "@/lib/validators/service-record"
 import { createServiceRecord } from "@/lib/actions/service-records"
 import { useDict } from "@/i18n/context"
 import { ServiceRecordForm } from "@/components/dashboard/service-record-form"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 
 interface NewServiceRecordFormProps {
-  onCreated?: () => void
+  onCreated?: (id?: string) => void
 }
 
 function createDefaultValues(): ServiceRecordInput {
@@ -46,24 +39,22 @@ export function NewServiceRecordForm({ onCreated }: NewServiceRecordFormProps) {
 
     toast.success(f.added)
     router.refresh()
-    onCreated?.()
+    onCreated?.(result.id)
     return true
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{f.newTitle}</CardTitle>
-        <CardDescription>{f.newDescription}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ServiceRecordForm
-          defaultValues={createDefaultValues()}
-          submitLabel={f.saveRecord}
-          onSubmit={handleSubmit}
-          resetOnSuccess
-        />
-      </CardContent>
-    </Card>
+    <div className="max-w-3xl space-y-6">
+      <div className="space-y-1">
+        <h2 className="text-[25px] font-bold">{f.newTitle}</h2>
+        <p className="max-w-[70ch] text-muted-foreground">{f.newDescription}</p>
+      </div>
+      <ServiceRecordForm
+        defaultValues={createDefaultValues()}
+        submitLabel={f.saveRecord}
+        onSubmit={handleSubmit}
+        resetOnSuccess
+      />
+    </div>
   )
 }

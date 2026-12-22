@@ -34,16 +34,29 @@
   },
   "dashboard": {
     "welcome": "Bun revenit, {name}",
-    "overview": "Iată o prezentare generală a înregistrărilor tale service.",
     "tabs": {
-      "records": "Toate înregistrările",
-      "new": "Înregistrare nouă",
+      "records": "Jurnal",
+      "new": "Intrare nouă",
       "myCars": "Mașinile mele"
     },
     "summary": {
-      "records": "Înregistrări service",
-      "vehicles": "Vehicule",
-      "clients": "Clienți"
+      "entries": {
+        "one": "{n} intrare",
+        "few": "{n} intrări",
+        "other": "{n} de intrări"
+      },
+      "vehicles": {
+        "one": "{n} vehicul",
+        "few": "{n} vehicule",
+        "other": "{n} de vehicule"
+      },
+      "clients": {
+        "one": "{n} client",
+        "few": "{n} clienți",
+        "other": "{n} de clienți"
+      },
+      "sentence": "{entries} pentru {vehicles} și {clients}.",
+      "none": "Jurnalul este gol. Înregistrează un service pentru a-l începe."
     },
     "records": {
       "searchPlaceholder": "Caută marcă, model, număr, client sau lucrare...",
@@ -63,14 +76,14 @@
       "colActions": "Acțiuni",
       "view": "Vizualizare",
       "viewHistory": "Istoric",
-      "noResults": "Nicio înregistrare potrivită",
-      "noResultsDesc": "Încearcă să ajustezi căutarea sau filtrele.",
-      "empty": "Nicio înregistrare service încă",
-      "emptyDesc": "Adaugă prima ta înregistrare service pentru a construi un istoric.",
-      "addRecord": "Adaugă o înregistrare"
+      "noResults": "Nicio intrare găsită",
+      "noResultsDesc": "Schimbă căutarea sau șterge filtrele pentru a vedea mai multe.",
+      "empty": "Nicio intrare încă",
+      "emptyDesc": "Înregistrează primul service pentru a începe jurnalul. Vizitele repetate pentru același număr îi construiesc istoricul.",
+      "addRecord": "Înregistrează un service"
     },
     "serviceForm": {
-      "newTitle": "Înregistrare service nouă",
+      "newTitle": "Intrare nouă",
       "newDescription": "Înregistrează lucrările efectuate. Vehiculele sunt asociate după numărul de înmatriculare, astfel vizitele repetate construiesc un istoric complet.",
       "editTitle": "Editează înregistrarea service",
       "editDescription": "Actualizează detaliile vehiculului, clientului sau lucrărilor. Schimbarea numărului reasociază înregistrarea la vehiculul corespunzător.",
@@ -85,8 +98,8 @@
       "modelPlaceholder": "Logan",
       "clientPlaceholder": "Ion Popescu",
       "descriptionPlaceholder": "Înlocuit plăcuțe frână față și discuri, schimbat lichid de frână...",
-      "saveRecord": "Salvează înregistrarea",
-      "added": "Înregistrare service adăugată.",
+      "saveRecord": "Înregistrează service-ul",
+      "added": "Service înregistrat.",
       "updated": "Înregistrare service actualizată."
     },
     "deleteRecord": {
@@ -111,7 +124,7 @@
       "subtitle": "Vehiculele tale de familie.",
       "addCar": "Adaugă o mașină",
       "empty": "Nicio mașină încă",
-      "emptyDesc": "Adaugă vehiculele de familie pentru a le păstra într-un loc.",
+      "emptyDesc": "Adaugă mașinile familiei după număr pentru a le păstra într-un loc.",
       "formTitle": "Adaugă o mașină",
       "formDescription": "Înregistrează unul dintre vehiculele tale de familie.",
       "editTitle": "Editează mașina",
