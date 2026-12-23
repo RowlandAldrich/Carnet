@@ -191,7 +191,12 @@
       "signOut": "Deconectare",
       "currency": "Monedă",
       "currencyAuto": "Automat ({currency})",
-      "currencyNote": "Sumele sunt convertite la cursul BCE din {date}."
+      "currencyNote": "Sumele sunt convertite la cursul BCE din {date}.",
+      "install": "Instalează aplicația",
+      "installIosIntro": "Adaugă Carnet pe ecranul principal din Safari:",
+      "installIosShare": "Apasă butonul de partajare. Dacă nu îl vezi, deschide mai întâi meniul ⋯.",
+      "installIosAdd": "Alege „Adaugă la ecranul principal”.",
+      "installIosConfirm": "Apasă „Adaugă”, apoi conectează-te o dată în aplicația instalată."
     }
   }
 }

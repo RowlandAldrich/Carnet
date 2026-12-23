@@ -191,7 +191,12 @@
       "signOut": "Sign out",
       "currency": "Currency",
       "currencyAuto": "Automatic ({currency})",
-      "currencyNote": "Amounts are converted at the ECB rate of {date}."
+      "currencyNote": "Amounts are converted at the ECB rate of {date}.",
+      "install": "Install app",
+      "installIosIntro": "Add Carnet to your home screen from Safari:",
+      "installIosShare": "Tap the Share button. If you don't see it, open the ⋯ menu first.",
+      "installIosAdd": "Choose “Add to Home Screen”.",
+      "installIosConfirm": "Tap “Add”, then sign in once in the installed app."
     }
   }
 }

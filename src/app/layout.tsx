@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Atkinson_Hyperlegible, Barlow_Condensed } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "@/components/ui/sonner"
@@ -24,6 +24,15 @@ export const metadata: Metadata = {
   title: "Carnet - Service Records for Mechanics",
   description:
     "Track vehicles, clients, and the work you've performed. A simple service-record manager for auto mechanics.",
+  appleWebApp: { capable: true, title: "Carnet", statusBarStyle: "default" },
+}
+
+// Matches the header (--card), so the phone's status bar blends into it.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8faf6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a2433" },
+  ],
 }
 
 export default async function RootLayout({

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carnet</title>
+    <style>
+      :root { color-scheme: light dark; --bg: #eef1ec; --ink: #1c2430; --muted: #56616a; --primary: #2f5d50; --on-primary: #f8faf6; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #121a26; --ink: #e4e9f0; --muted: #a4afbf; --primary: #6fa593; --on-primary: #0f1722; }
+      }
+      body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+      main { max-width: 24rem; padding: 24px; }
+      svg { display: block; width: 56px; height: 56px; }
+      h1 { margin: 24px 0 8px; font: 700 31px/1.15 "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; }
+      p { margin: 0 0 24px; color: var(--muted); }
+      button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--primary); color: var(--on-primary); font: inherit; font-weight: 700; cursor: pointer; }
+      button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 280 280" aria-hidden="true">
+        <rect x="6" y="6" width="268" height="268" rx="24" fill="#fff" />
+        <path d="M30 6H76V274H30A24 24 0 0 1 6 250V30A24 24 0 0 1 30 6Z" fill="#039" />
+        <rect x="6" y="6" width="268" height="268" rx="24" fill="none" stroke="#111827" stroke-width="12" />
+        <path d="M220 112V101A45 45 0 0 0 130 101V179A45 45 0 0 0 220 179V168" fill="none" stroke="#111827" stroke-width="30" />
+      </svg>
+      <h1 id="title">No connection</h1>
+      <p id="text">Carnet needs the internet to show your records. Check your connection and try again.</p>
+      <button id="retry" type="button">Try again</button>
+    </main>
+    <script>
+      var messages = {
+        ro: ["Fără conexiune", "Carnet are nevoie de internet pentru a afișa înregistrările. Verifică conexiunea și încearcă din nou.", "Încearcă din nou"],
+        hu: ["Nincs kapcsolat", "A Carnetnek internetre van szüksége a bejegyzések megjelenítéséhez. Ellenőrizd a kapcsolatot, és próbáld újra.", "Újra"],
+      }
+      var cookie = document.cookie.match(/(?:^|; )NEXT_LOCALE=(\w+)/)
+      var locale = cookie ? cookie[1] : "en"
+      if (messages[locale]) {
+        document.documentElement.lang = locale
+        document.getElementById("title").textContent = messages[locale][0]
+        document.getElementById("text").textContent = messages[locale][1]
+        document.getElementById("retry").textContent = messages[locale][2]
+      }
+      function retry() { location.reload() }
+      document.getElementById("retry").addEventListener("click", retry)
+      window.addEventListener("online", retry)
+    </script>
+  </body>
+</html>

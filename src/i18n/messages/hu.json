@@ -191,7 +191,12 @@
       "signOut": "Kijelentkezés",
       "currency": "Pénznem",
       "currencyAuto": "Automatikus ({currency})",
-      "currencyNote": "Átváltás az EKB árfolyamán ({date})."
+      "currencyNote": "Átváltás az EKB árfolyamán ({date}).",
+      "install": "Alkalmazás telepítése",
+      "installIosIntro": "Add hozzá a Carnetet a Főképernyőhöz a Safariból:",
+      "installIosShare": "Koppints a Megosztás gombra. Ha nem látod, előbb nyisd meg a ⋯ menüt.",
+      "installIosAdd": "Válaszd a „Főképernyőhöz adás” lehetőséget.",
+      "installIosConfirm": "Koppints a „Hozzáadás” gombra, majd jelentkezz be egyszer a telepített appban."
     }
   }
 }
