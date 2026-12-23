@@ -10,6 +10,8 @@ import {
 import { getUserVehicleMakes } from "@/lib/queries/vehicles"
 import { getOwnedVehicles } from "@/lib/queries/owned-vehicles"
 import { getUserSettings } from "@/lib/queries/user"
+import { getExchangeRates } from "@/lib/queries/exchange-rates"
+import { LOCALE_CURRENCY } from "@/lib/utils/format"
 import { getServerDict } from "@/i18n/server"
 import { fmt } from "@/i18n/utils"
 import { DashboardHeader } from "@/components/dashboard/dashboard-header"
@@ -47,24 +49,26 @@ export default async function DashboardPage({
     sortOrder: single(params.sortOrder) as SortOrder | undefined,
   }
 
-  const [records, makes, summary, ownedVehicles, settings] = await Promise.all([
+  const [records, makes, summary, ownedVehicles, settings, rates] = await Promise.all([
     getServiceRecords(user.id, filter),
     getUserVehicleMakes(user.id),
     getRecordsSummary(user.id),
     getOwnedVehicles(user.id),
     getUserSettings(user.id),
+    getExchangeRates(),
   ])
 
+  const currency = settings.currency ?? LOCALE_CURRENCY[locale]
   const firstName = (user.name ?? "there").split(" ")[0]
 
   return (
-    <CurrencyProvider currency={settings.currency}>
+    <CurrencyProvider currency={currency} rates={rates}>
     <div className="flex min-h-screen flex-col bg-background">
       <DashboardHeader
         name={user.name ?? "Mechanic"}
         email={user.email ?? ""}
         locale={locale}
-        currency={settings.currency}
+        currencyChoice={settings.currency}
       />
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-10">
         <div className="space-y-2">

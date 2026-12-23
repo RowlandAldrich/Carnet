@@ -190,7 +190,8 @@
     "userMenu": {
       "signOut": "Deconectare",
       "currency": "Monedă",
-      "currencyNote": "Sumele deja înregistrate nu se convertesc."
+      "currencyAuto": "Automat ({currency})",
+      "currencyNote": "Sumele sunt convertite la cursul BCE din {date}."
     }
   }
 }

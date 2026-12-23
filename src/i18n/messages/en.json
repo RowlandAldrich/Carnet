@@ -190,7 +190,8 @@
     "userMenu": {
       "signOut": "Sign out",
       "currency": "Currency",
-      "currencyNote": "Amounts already logged are not converted."
+      "currencyAuto": "Automatic ({currency})",
+      "currencyNote": "Amounts are converted at the ECB rate of {date}."
     }
   }
 }

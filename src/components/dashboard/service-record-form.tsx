@@ -9,11 +9,10 @@ import {
   serviceRecordSchema,
   type ServiceRecordInput,
 } from "@/lib/validators/service-record"
-import { formatDate, toMinorUnits } from "@/lib/utils/format"
+import { formatDate, formatMoney, toMinorUnits, type CurrencyCode } from "@/lib/utils/format"
 import { cn } from "@/lib/utils"
 import { useDict } from "@/i18n/context"
 import { fmt } from "@/i18n/utils"
-import { useCurrency } from "@/components/dashboard/currency-context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -55,6 +54,8 @@ function numberInputProps(field: {
 
 interface ServiceRecordFormProps {
   defaultValues: ServiceRecordInput
+  /** Currency the costs are entered in. */
+  currency: CurrencyCode
   submitLabel: string
   onSubmit: (values: ServiceRecordInput) => Promise<boolean>
   resetOnSuccess?: boolean
@@ -62,15 +63,15 @@ interface ServiceRecordFormProps {
 
 export function ServiceRecordForm({
   defaultValues,
+  currency,
   submitLabel,
   onSubmit,
   resetOnSuccess = false,
 }: ServiceRecordFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const { dict } = useDict()
+  const { dict, locale } = useDict()
   const f = dict.dashboard.serviceForm
   const c = dict.common
-  const { currency, format } = useCurrency()
   // Forint amounts are whole numbers in practice.
   const costStep = currency === "HUF" ? 1 : 0.01
 
@@ -290,7 +291,7 @@ export function ServiceRecordForm({
         </div>
         {hasCost && (
           <p className="text-right font-heading text-[20px] font-semibold tabular-nums" aria-live="polite">
-            {fmt(f.total, { amount: format(total) })}
+            {fmt(f.total, { amount: formatMoney(total, currency, locale) })}
           </p>
         )}
         <FormField

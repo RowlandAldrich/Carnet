@@ -5,9 +5,18 @@ import { useRouter } from "next/navigation"
 import { signOut } from "next-auth/react"
 import { LogOut } from "lucide-react"
 
-import { getInitials, type CurrencyCode } from "@/lib/utils/format"
+import {
+  CURRENCIES,
+  LOCALE_CURRENCY,
+  formatDate,
+  getInitials,
+  type CurrencyCode,
+} from "@/lib/utils/format"
 import { setCurrency } from "@/lib/actions/settings"
 import { useDict } from "@/i18n/context"
+import type { Locale } from "@/i18n/types"
+import { fmt } from "@/i18n/utils"
+import { useCurrency } from "@/components/dashboard/currency-context"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -23,20 +32,23 @@ import {
 interface UserMenuProps {
   name: string
   email: string
-  currency: CurrencyCode
+  locale: Locale
+  /** Null when the currency follows the interface language. */
+  currencyChoice: CurrencyCode | null
 }
 
-const CURRENCIES: CurrencyCode[] = ["RON", "HUF", "EUR"]
+const AUTO = "auto"
 
-export function UserMenu({ name, email, currency }: UserMenuProps) {
+export function UserMenu({ name, email, locale, currencyChoice }: UserMenuProps) {
   const router = useRouter()
   const { dict } = useDict()
+  const { rates } = useCurrency()
   const u = dict.dashboard.userMenu
   const [isPending, startTransition] = useTransition()
 
   function handleCurrency(value: string) {
     startTransition(async () => {
-      await setCurrency(value as CurrencyCode)
+      await setCurrency(value === AUTO ? null : (value as CurrencyCode))
       router.refresh()
     })
   }
@@ -67,14 +79,19 @@ export function UserMenu({ name, email, currency }: UserMenuProps) {
         <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
           {u.currency}
         </DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={currency} onValueChange={handleCurrency}>
+        <DropdownMenuRadioGroup value={currencyChoice ?? AUTO} onValueChange={handleCurrency}>
+          <DropdownMenuRadioItem value={AUTO} disabled={isPending}>
+            {fmt(u.currencyAuto, { currency: LOCALE_CURRENCY[locale] })}
+          </DropdownMenuRadioItem>
           {CURRENCIES.map((code) => (
             <DropdownMenuRadioItem key={code} value={code} disabled={isPending}>
               {code}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
-        <p className="px-2 pt-1 pb-2 text-xs text-muted-foreground">{u.currencyNote}</p>
+        <p className="px-2 pt-1 pb-2 text-xs text-muted-foreground">
+          {fmt(u.currencyNote, { date: formatDate(rates.date) })}
+        </p>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer">
           <LogOut className="h-4 w-4" />

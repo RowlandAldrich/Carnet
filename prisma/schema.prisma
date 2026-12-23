@@ -22,7 +22,7 @@ model User {
   passwordHash        String
   name                String
   createdAt           DateTime             @default(now())
-  currency            Currency             @default(RON)
+  currency            Currency? // null = follow the interface language
   vehicles            Vehicle[]
   serviceRecords      ServiceRecord[]
   ownedVehicles       OwnedVehicle[]
@@ -83,6 +83,7 @@ model ServiceRecord {
   mileage     Int? // km
   laborCost   Int? // in the currency's minor unit (bani / fillér / cent)
   partsCost   Int?
+  currency    Currency @default(RON) // currency the costs were entered in
   createdAt   DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   vehicle     Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)

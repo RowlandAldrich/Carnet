@@ -5,7 +5,7 @@ import { CalendarClock, History } from "lucide-react"
 
 import { fetchVehicleHistory } from "@/lib/actions/service-records"
 import type { VehicleWithHistory } from "@/lib/queries/vehicles"
-import { formatDate, formatMileage, totalCost } from "@/lib/utils/format"
+import { formatDate, formatMileage, totalCost, type CurrencyCode } from "@/lib/utils/format"
 import { fmt } from "@/i18n/utils"
 import { useDict } from "@/i18n/context"
 import {
@@ -34,7 +34,7 @@ export function VehicleHistorySheet({
   const [vehicle, setVehicle] = useState<VehicleWithHistory | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const { dict, locale } = useDict()
-  const { format } = useCurrency()
+  const { currency, convert, format } = useCurrency()
   const h = dict.dashboard.history
 
   useEffect(() => {
@@ -63,7 +63,10 @@ export function VehicleHistorySheet({
   const lastServiced = vehicle?.serviceRecords[0]?.serviceDate
   const records = vehicle?.serviceRecords ?? []
   const costs = records
-    .map((rec) => totalCost(rec.laborCost, rec.partsCost))
+    .map((rec) => {
+      const cost = totalCost(rec.laborCost, rec.partsCost)
+      return cost === null ? null : convert(cost, rec.currency)
+    })
     .filter((c): c is number => c !== null)
   const spent = costs.length > 0 ? costs.reduce((a, b) => a + b, 0) : null
   // Newest first, so the first record with a reading is the latest one.
@@ -97,7 +100,7 @@ export function VehicleHistorySheet({
                   <dl className="space-y-0.5 tabular-nums">
                     {spent !== null && (
                       <div className="font-heading text-[20px] font-semibold">
-                        {fmt(h.totalSpent, { amount: format(spent) })}
+                        {fmt(h.totalSpent, { amount: format(spent, currency) })}
                       </div>
                     )}
                     {lastMileage !== null && (
@@ -140,6 +143,7 @@ export function VehicleHistorySheet({
                       mileage={record.mileage}
                       laborCost={record.laborCost}
                       partsCost={record.partsCost}
+                      currency={record.currency}
                     />
                   </li>
                 ))}
@@ -170,10 +174,12 @@ function RecordFigures({
   mileage,
   laborCost,
   partsCost,
+  currency,
 }: {
   mileage: number | null
   laborCost: number | null
   partsCost: number | null
+  currency: CurrencyCode
 }) {
   const { dict, locale } = useDict()
   const { format } = useCurrency()
@@ -184,10 +190,10 @@ function RecordFigures({
   return (
     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-0.5 text-sm tabular-nums text-muted-foreground">
       {mileage !== null && <span>{formatMileage(mileage, locale)}</span>}
-      {laborCost !== null && <span>{fmt(h.labor, { amount: format(laborCost) })}</span>}
-      {partsCost !== null && <span>{fmt(h.parts, { amount: format(partsCost) })}</span>}
+      {laborCost !== null && <span>{fmt(h.labor, { amount: format(laborCost, currency) })}</span>}
+      {partsCost !== null && <span>{fmt(h.parts, { amount: format(partsCost, currency) })}</span>}
       {total !== null && (
-        <span className="font-semibold text-foreground">{fmt(h.total, { amount: format(total) })}</span>
+        <span className="font-semibold text-foreground">{fmt(h.total, { amount: format(total, currency) })}</span>
       )}
     </div>
   )

@@ -190,7 +190,8 @@
     "userMenu": {
       "signOut": "Kijelentkezés",
       "currency": "Pénznem",
-      "currencyNote": "A már rögzített összegek nem váltódnak át."
+      "currencyAuto": "Automatikus ({currency})",
+      "currencyNote": "Átváltás az EKB árfolyamán ({date})."
     }
   }
 }

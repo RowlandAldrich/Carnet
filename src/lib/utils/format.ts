@@ -1,5 +1,7 @@
 import { format } from "date-fns"
 
+import type { Locale } from "@/i18n/types"
+
 /** Formats a date as e.g. "Jun 17, 2026". */
 export function formatDate(date: Date | string): string {
   return format(new Date(date), "MMM d, yyyy")
@@ -16,7 +18,33 @@ export function getInitials(name: string): string {
   return parts.map((part) => part.charAt(0).toUpperCase()).join("") || "?"
 }
 
-export type CurrencyCode = "RON" | "HUF" | "EUR"
+export const CURRENCIES = ["RON", "HUF", "EUR"] as const
+export type CurrencyCode = (typeof CURRENCIES)[number]
+
+export function isCurrency(value: unknown): value is CurrencyCode {
+  return CURRENCIES.includes(value as CurrencyCode)
+}
+
+/** Display currency for users who have not picked one themselves. */
+export const LOCALE_CURRENCY: Record<Locale, CurrencyCode> = { en: "EUR", ro: "RON", hu: "HUF" }
+
+export interface ExchangeRates {
+  /** Day the rates were published, yyyy-MM-dd. */
+  date: string
+  /** How much one euro is worth in each currency. */
+  perEuro: Record<CurrencyCode, number>
+}
+
+/** Converts for display only; the result is not rounded and must not be stored. */
+export function convertMinor(
+  minor: number,
+  from: CurrencyCode,
+  to: CurrencyCode,
+  rates: ExchangeRates
+): number {
+  if (from === to) return minor
+  return (minor / rates.perEuro[from]) * rates.perEuro[to]
+}
 
 /** Amounts are stored as integers in the currency's minor unit (bani, fillér, cent). */
 export function toMinorUnits(amount: number): number {

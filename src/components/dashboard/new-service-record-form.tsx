@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { type ServiceRecordInput } from "@/lib/validators/service-record"
 import { createServiceRecord } from "@/lib/actions/service-records"
 import { useDict } from "@/i18n/context"
+import { useCurrency } from "@/components/dashboard/currency-context"
 import { ServiceRecordForm } from "@/components/dashboard/service-record-form"
 
 interface NewServiceRecordFormProps {
@@ -27,10 +28,11 @@ function createDefaultValues(): ServiceRecordInput {
 export function NewServiceRecordForm({ onCreated }: NewServiceRecordFormProps) {
   const router = useRouter()
   const { dict } = useDict()
+  const { currency } = useCurrency()
   const f = dict.dashboard.serviceForm
 
   async function handleSubmit(values: ServiceRecordInput): Promise<boolean> {
-    const result = await createServiceRecord(values)
+    const result = await createServiceRecord(values, currency)
 
     if (!result.success) {
       toast.error(result.error)
@@ -51,6 +53,7 @@ export function NewServiceRecordForm({ onCreated }: NewServiceRecordFormProps) {
       </div>
       <ServiceRecordForm
         defaultValues={createDefaultValues()}
+        currency={currency}
         submitLabel={f.saveRecord}
         onSubmit={handleSubmit}
         resetOnSuccess

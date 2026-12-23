@@ -61,7 +61,7 @@ export function RecordCard({
             {cost !== null && (
               <div>
                 <dt className="sr-only">{r.colCost}</dt>
-                <dd className="font-semibold">{format(cost)}</dd>
+                <dd className="font-semibold">{format(cost, record.currency)}</dd>
               </div>
             )}
           </dl>

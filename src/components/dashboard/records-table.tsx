@@ -85,7 +85,7 @@ export function RecordsTable({
               <TableCell className="text-right font-semibold whitespace-nowrap tabular-nums">
                 {(() => {
                   const cost = totalCost(record.laborCost, record.partsCost)
-                  return cost === null ? "–" : format(cost)
+                  return cost === null ? "–" : format(cost, record.currency)
                 })()}
               </TableCell>
               <TableCell className="text-right">

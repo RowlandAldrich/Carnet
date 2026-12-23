@@ -9,10 +9,10 @@ interface DashboardHeaderProps {
   name: string
   email: string
   locale: Locale
-  currency: CurrencyCode
+  currencyChoice: CurrencyCode | null
 }
 
-export function DashboardHeader({ name, email, locale, currency }: DashboardHeaderProps) {
+export function DashboardHeader({ name, email, locale, currencyChoice }: DashboardHeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b bg-card">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -20,7 +20,7 @@ export function DashboardHeader({ name, email, locale, currency }: DashboardHead
         <div className="flex items-center gap-1">
           <LanguageSelector locale={locale} />
           <ThemeToggle />
-          <UserMenu name={name} email={email} currency={currency} />
+          <UserMenu name={name} email={email} locale={locale} currencyChoice={currencyChoice} />
         </div>
       </div>
     </header>

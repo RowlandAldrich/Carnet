@@ -6,7 +6,7 @@ import { db } from "@/lib/db"
 import { requireUser } from "@/lib/auth-utils"
 import { serviceRecordSchema } from "@/lib/validators/service-record"
 import { normalizeLicensePlate } from "@/lib/utils/license-plate"
-import { toMinorUnits } from "@/lib/utils/format"
+import { isCurrency, toMinorUnits, type CurrencyCode } from "@/lib/utils/format"
 import {
   getVehicleWithHistory,
   type VehicleWithHistory,
@@ -35,12 +35,13 @@ export type ActionResult =
  * otherwise a new vehicle is created. Both run in a single transaction.
  */
 export async function createServiceRecord(
-  values: unknown
+  values: unknown,
+  currency: CurrencyCode
 ): Promise<ActionResult> {
   const user = await requireUser()
 
   const parsed = serviceRecordSchema.safeParse(values)
-  if (!parsed.success) {
+  if (!parsed.success || !isCurrency(currency)) {
     return { success: false, error: "Please check the form and try again." }
   }
 
@@ -86,6 +87,7 @@ export async function createServiceRecord(
           description,
           serviceDate,
           ...costAndMileage({ mileage, laborCost, partsCost }),
+          currency,
         },
         select: { id: true },
       })
@@ -110,12 +112,13 @@ export async function createServiceRecord(
  */
 export async function updateServiceRecord(
   id: string,
-  values: unknown
+  values: unknown,
+  currency: CurrencyCode
 ): Promise<ActionResult> {
   const user = await requireUser()
 
   const parsed = serviceRecordSchema.safeParse(values)
-  if (!parsed.success) {
+  if (!parsed.success || !isCurrency(currency)) {
     return { success: false, error: "Please check the form and try again." }
   }
 
@@ -168,6 +171,7 @@ export async function updateServiceRecord(
           description,
           serviceDate,
           ...costAndMileage({ mileage, laborCost, partsCost }),
+          currency,
         },
       })
     })

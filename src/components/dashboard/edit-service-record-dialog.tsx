@@ -5,9 +5,10 @@ import { toast } from "sonner"
 
 import { type ServiceRecordInput } from "@/lib/validators/service-record"
 import { updateServiceRecord } from "@/lib/actions/service-records"
-import { fromMinorUnits } from "@/lib/utils/format"
+import { fromMinorUnits, totalCost } from "@/lib/utils/format"
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
 import { useDict } from "@/i18n/context"
+import { useCurrency } from "@/components/dashboard/currency-context"
 import { ServiceRecordForm } from "@/components/dashboard/service-record-form"
 import {
   Dialog,
@@ -45,12 +46,18 @@ export function EditServiceRecordDialog({
 }: EditServiceRecordDialogProps) {
   const router = useRouter()
   const { dict } = useDict()
+  const { currency: displayCurrency } = useCurrency()
   const f = dict.dashboard.serviceForm
+  // Logged costs are edited in their own currency, so saving never rounds them.
+  const currency =
+    record && totalCost(record.laborCost, record.partsCost) !== null
+      ? record.currency
+      : displayCurrency
 
   async function handleSubmit(values: ServiceRecordInput): Promise<boolean> {
     if (!record) return false
 
-    const result = await updateServiceRecord(record.id, values)
+    const result = await updateServiceRecord(record.id, values, currency)
 
     if (!result.success) {
       toast.error(result.error)
@@ -74,6 +81,7 @@ export function EditServiceRecordDialog({
           <ServiceRecordForm
             key={record.id}
             defaultValues={toFormValues(record)}
+            currency={currency}
             submitLabel={dict.common.saveChanges}
             onSubmit={handleSubmit}
           />
