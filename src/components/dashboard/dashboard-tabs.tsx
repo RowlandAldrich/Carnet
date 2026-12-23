@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { Car, ClipboardList, Plus } from "lucide-react"
 
 import type { ServiceRecordWithVehicle } from "@/lib/queries/service-records"
-import type { OwnedVehicle } from "@/lib/queries/owned-vehicles"
+import type { OwnedVehicleWithDocuments } from "@/lib/queries/owned-vehicles"
 import { useDict } from "@/i18n/context"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { NewServiceRecordForm } from "@/components/dashboard/new-service-record-form"
@@ -14,7 +15,7 @@ import { MyCarsTab } from "@/components/dashboard/my-cars-tab"
 interface DashboardTabsProps {
   records: ServiceRecordWithVehicle[]
   makes: string[]
-  ownedVehicles: OwnedVehicle[]
+  ownedVehicles: OwnedVehicleWithDocuments[]
 }
 
 // Binder index tabs: the active tab joins the sheet below it.
@@ -24,12 +25,23 @@ const triggerClass =
 const sheetClass = "rounded-b-[3px] border border-t-0 bg-card p-4 sm:p-6"
 
 export function DashboardTabs({ records, makes, ownedVehicles }: DashboardTabsProps) {
-  const [tab, setTab] = useState("records")
+  const searchParams = useSearchParams()
+  const [tab, setTab] = useState(searchParams.get("tab") === "mycars" ? "mycars" : "records")
   const [justLoggedId, setJustLoggedId] = useState<string | null>(null)
   const { dict } = useDict()
 
+  /** My Cars goes in the URL, so going back from a car returns to it. */
+  function handleTabChange(next: string) {
+    setTab(next)
+    const params = new URLSearchParams(window.location.search)
+    if (next === "mycars") params.set("tab", next)
+    else params.delete("tab")
+    const query = params.toString()
+    window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname)
+  }
+
   return (
-    <Tabs value={tab} onValueChange={setTab} className="gap-0">
+    <Tabs value={tab} onValueChange={handleTabChange} className="gap-0">
       <TabsList className="w-full justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-none border-b bg-transparent p-0 group-data-horizontal/tabs:h-auto">
         <TabsTrigger value="records" className={triggerClass}>
           <ClipboardList className="h-4 w-4" />

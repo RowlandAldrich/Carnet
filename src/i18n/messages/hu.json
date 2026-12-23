@@ -187,6 +187,88 @@
       "updated": "Autó frissítve.",
       "removed": "Autó eltávolítva."
     },
+    "carDocs": {
+      "title": "Okmányok és határidők",
+      "historyTitle": "Szerviztörténet",
+      "historyEmpty": "Ehhez a rendszámhoz még nincs rögzített szerviz.",
+      "notSet": "Még nincs megadva",
+      "noneSet": "Még nincs megadott okmány",
+      "add": "Megadás",
+      "check": "Ellenőrzés",
+      "pay": "Online fizetés",
+      "copyPlate": "Rendszám másolása",
+      "plateCopied": "Rendszám kimásolva.",
+      "copyFailed": "Nem sikerült kimásolni a rendszámot.",
+      "editDescription": "Írd be az okmányon szereplő adatokat. Megújításkor elég a dátumot átírni.",
+      "expiryDate": "Érvényes eddig",
+      "dueDate": "Fizetési határidő",
+      "insurer": "Biztosító (nem kötelező)",
+      "issuer": "Kiállító (nem kötelező)",
+      "reference": "Szám (nem kötelező)",
+      "save": "Mentés",
+      "saved": "Mentve.",
+      "removed": "Törölve.",
+      "failed": "Valami hiba történt. Próbáld újra.",
+      "notFound": "Az autó nem található",
+      "backToCars": "Vissza az autóimhoz",
+      "types": {
+        "RCA": {
+          "name": "RCA (kötelező biztosítás)",
+          "short": "RCA"
+        },
+        "ITP": {
+          "name": "ITP (műszaki vizsga)",
+          "short": "ITP"
+        },
+        "ROVINIETA": {
+          "name": "Rovinieta (útdíj)",
+          "short": "Rovinieta"
+        },
+        "ROAD_TAX": {
+          "name": "Gépjárműadó",
+          "short": "Gépjárműadó"
+        }
+      },
+      "expiry": {
+        "today": "ma jár le",
+        "left": {
+          "one": "{n} nap múlva lejár",
+          "few": "{n} nap múlva lejár",
+          "other": "{n} nap múlva lejár"
+        },
+        "past": {
+          "one": "{n} napja lejárt",
+          "few": "{n} napja lejárt",
+          "other": "{n} napja lejárt"
+        }
+      },
+      "due": {
+        "today": "ma esedékes",
+        "left": {
+          "one": "{n} nap múlva esedékes",
+          "few": "{n} nap múlva esedékes",
+          "other": "{n} nap múlva esedékes"
+        },
+        "past": {
+          "one": "{n} napja lejárt a határidő",
+          "few": "{n} napja lejárt a határidő",
+          "other": "{n} napja lejárt a határidő"
+        }
+      },
+      "pushTitle": "{doc} – {plate}",
+      "pushBody": "Lejárat: {date} Koppints a részletekért.",
+      "pushBodyDue": "Fizetési határidő: {date} Koppints a részletekért.",
+      "push": {
+        "offNote": "Kérj értesítést 30, 7 és 1 nappal a határidők előtt, az összes autódhoz.",
+        "onNote": "Az emlékeztetők ezen az eszközön bekapcsolva: 30, 7 és 1 nappal minden határidő előtt.",
+        "turnOn": "Értesítések bekapcsolása",
+        "turnOff": "Kikapcsolás",
+        "enabled": "Értesítések bekapcsolva.",
+        "failed": "Nem sikerült bekapcsolni az értesítéseket. Próbáld újra.",
+        "blocked": "Az értesítések le vannak tiltva. Engedélyezd őket a Carnetnek a böngésző vagy a telefon beállításaiban.",
+        "iosInstall": "iPhone-on az értesítésekhez előbb telepítsd az appot a felhasználói menüből, majd ott nyisd meg ezt az oldalt."
+      }
+    },
     "userMenu": {
       "signOut": "Kijelentkezés",
       "currency": "Pénznem",

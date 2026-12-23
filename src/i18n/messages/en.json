@@ -187,6 +187,88 @@
       "updated": "Car updated.",
       "removed": "Car removed."
     },
+    "carDocs": {
+      "title": "Papers and deadlines",
+      "historyTitle": "Service history",
+      "historyEmpty": "No service logged for this plate yet.",
+      "notSet": "Not entered yet",
+      "noneSet": "No papers entered yet",
+      "add": "Add",
+      "check": "Check",
+      "pay": "Pay online",
+      "copyPlate": "Copy plate",
+      "plateCopied": "Plate copied.",
+      "copyFailed": "Could not copy the plate.",
+      "editDescription": "Enter the details shown on the document. When you renew it, just change the date.",
+      "expiryDate": "Valid until",
+      "dueDate": "Payment deadline",
+      "insurer": "Insurer (optional)",
+      "issuer": "Issued by (optional)",
+      "reference": "Number (optional)",
+      "save": "Save",
+      "saved": "Saved.",
+      "removed": "Removed.",
+      "failed": "Something went wrong. Please try again.",
+      "notFound": "Car not found",
+      "backToCars": "Back to My Cars",
+      "types": {
+        "RCA": {
+          "name": "RCA (mandatory insurance)",
+          "short": "RCA"
+        },
+        "ITP": {
+          "name": "ITP (technical inspection)",
+          "short": "ITP"
+        },
+        "ROVINIETA": {
+          "name": "Rovinieta (road vignette)",
+          "short": "Rovinieta"
+        },
+        "ROAD_TAX": {
+          "name": "Vehicle tax",
+          "short": "Vehicle tax"
+        }
+      },
+      "expiry": {
+        "today": "expires today",
+        "left": {
+          "one": "expires in {n} day",
+          "few": "expires in {n} days",
+          "other": "expires in {n} days"
+        },
+        "past": {
+          "one": "expired {n} day ago",
+          "few": "expired {n} days ago",
+          "other": "expired {n} days ago"
+        }
+      },
+      "due": {
+        "today": "due today",
+        "left": {
+          "one": "due in {n} day",
+          "few": "due in {n} days",
+          "other": "due in {n} days"
+        },
+        "past": {
+          "one": "{n} day overdue",
+          "few": "{n} days overdue",
+          "other": "{n} days overdue"
+        }
+      },
+      "pushTitle": "{doc} – {plate}",
+      "pushBody": "Expires on {date}. Tap for details.",
+      "pushBodyDue": "Payment is due on {date}. Tap for details.",
+      "push": {
+        "offNote": "Get a notification 30, 7 and 1 days before a deadline, for all your cars.",
+        "onNote": "Reminders are on for this device: 30, 7 and 1 days before each deadline.",
+        "turnOn": "Turn on reminders",
+        "turnOff": "Turn off",
+        "enabled": "Reminders are on.",
+        "failed": "Could not turn on reminders. Please try again.",
+        "blocked": "Notifications are blocked. Allow them for Carnet in your browser or phone settings.",
+        "iosInstall": "To get reminders on iPhone, first install the app from the user menu, then open this page there."
+      }
+    },
     "userMenu": {
       "signOut": "Sign out",
       "currency": "Currency",

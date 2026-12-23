@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Car, Plus } from "lucide-react"
 
-import type { OwnedVehicle } from "@/lib/queries/owned-vehicles"
+import type { OwnedVehicle, OwnedVehicleWithDocuments } from "@/lib/queries/owned-vehicles"
 import { useDict } from "@/i18n/context"
 import { Button } from "@/components/ui/button"
 import { CarCard } from "@/components/dashboard/car-card"
@@ -12,7 +12,7 @@ import { EditCarDialog } from "@/components/dashboard/edit-car-dialog"
 import { DeleteCarDialog } from "@/components/dashboard/delete-car-dialog"
 
 interface MyCarsTabProps {
-  vehicles: OwnedVehicle[]
+  vehicles: OwnedVehicleWithDocuments[]
 }
 
 export function MyCarsTab({ vehicles }: MyCarsTabProps) {

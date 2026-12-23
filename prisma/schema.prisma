@@ -27,6 +27,7 @@ model User {
   serviceRecords      ServiceRecord[]
   ownedVehicles       OwnedVehicle[]
   passwordResetTokens PasswordResetToken[]
+  pushSubscriptions   PushSubscription[]
 }
 
 // One-time password reset links. Only a SHA-256 hash of the token is stored.
@@ -43,17 +44,56 @@ model PasswordResetToken {
 }
 
 model OwnedVehicle {
-  id           String   @id @default(cuid())
+  id           String        @id @default(cuid())
   userId       String
   make         String
   model        String
   year         Int
   licensePlate String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents    CarDocument[]
 
   @@unique([userId, licensePlate])
+  @@index([userId])
+}
+
+enum CarDocumentType {
+  RCA
+  ITP
+  ROVINIETA
+  ROAD_TAX
+}
+
+// The current official paper of each type for an owned car. Renewing replaces it.
+model CarDocument {
+  id               String          @id @default(cuid())
+  ownedVehicleId   String
+  type             CarDocumentType
+  expiresAt        DateTime        @db.Date // last valid day, or tax payment deadline
+  provider         String?
+  reference        String?
+  lastReminderDays Int? // last reminder sent: 30, 7 or 1 days before
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  ownedVehicle     OwnedVehicle    @relation(fields: [ownedVehicleId], references: [id], onDelete: Cascade)
+
+  @@unique([ownedVehicleId, type])
+  @@index([expiresAt])
+}
+
+// One browser or installed app that receives expiry reminders.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  locale    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }
 

@@ -18,6 +18,7 @@ import type { Locale } from "@/i18n/types"
 import { fmt } from "@/i18n/utils"
 import { useCurrency } from "@/components/dashboard/currency-context"
 import { promptInstall, useInstallMethod } from "@/components/install-provider"
+import { stopPush } from "@/components/dashboard/push-toggle"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   Dialog,
@@ -69,6 +70,8 @@ export function UserMenu({ name, email, locale, currencyChoice }: UserMenuProps)
   }
 
   async function handleSignOut() {
+    // The next person on this device must not get these reminders.
+    await stopPush()
     await signOut({ redirect: false })
     router.push("/login")
     router.refresh()

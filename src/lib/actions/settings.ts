@@ -11,5 +11,5 @@ export async function setCurrency(currency: CurrencyCode | null): Promise<void> 
   if (currency !== null && !isCurrency(currency)) return
   const user = await requireUser()
   await db.user.update({ where: { id: user.id }, data: { currency } })
-  revalidatePath("/dashboard")
+  revalidatePath("/dashboard", "layout")
 }

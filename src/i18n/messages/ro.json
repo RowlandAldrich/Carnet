@@ -187,6 +187,88 @@
       "updated": "Mașină actualizată.",
       "removed": "Mașină eliminată."
     },
+    "carDocs": {
+      "title": "Acte și termene",
+      "historyTitle": "Istoric service",
+      "historyEmpty": "Nu există încă lucrări înregistrate pentru acest număr.",
+      "notSet": "Necompletat",
+      "noneSet": "Niciun act completat",
+      "add": "Adaugă",
+      "check": "Verifică",
+      "pay": "Plătește online",
+      "copyPlate": "Copiază numărul",
+      "plateCopied": "Număr copiat.",
+      "copyFailed": "Numărul nu a putut fi copiat.",
+      "editDescription": "Completează datele de pe document. La reînnoire, schimbă doar data.",
+      "expiryDate": "Valabil până la",
+      "dueDate": "Termen de plată",
+      "insurer": "Asigurător (opțional)",
+      "issuer": "Emitent (opțional)",
+      "reference": "Număr (opțional)",
+      "save": "Salvează",
+      "saved": "Salvat.",
+      "removed": "Șters.",
+      "failed": "Ceva nu a funcționat. Încearcă din nou.",
+      "notFound": "Mașina nu a fost găsită",
+      "backToCars": "Înapoi la mașinile mele",
+      "types": {
+        "RCA": {
+          "name": "RCA (asigurare obligatorie)",
+          "short": "RCA"
+        },
+        "ITP": {
+          "name": "ITP (inspecție tehnică)",
+          "short": "ITP"
+        },
+        "ROVINIETA": {
+          "name": "Rovinietă",
+          "short": "Rovinietă"
+        },
+        "ROAD_TAX": {
+          "name": "Impozit auto",
+          "short": "Impozit auto"
+        }
+      },
+      "expiry": {
+        "today": "expiră azi",
+        "left": {
+          "one": "expiră într-o zi",
+          "few": "expiră în {n} zile",
+          "other": "expiră în {n} de zile"
+        },
+        "past": {
+          "one": "expirat de o zi",
+          "few": "expirat de {n} zile",
+          "other": "expirat de {n} de zile"
+        }
+      },
+      "due": {
+        "today": "scadent azi",
+        "left": {
+          "one": "scadent într-o zi",
+          "few": "scadent în {n} zile",
+          "other": "scadent în {n} de zile"
+        },
+        "past": {
+          "one": "termen depășit cu o zi",
+          "few": "termen depășit cu {n} zile",
+          "other": "termen depășit cu {n} de zile"
+        }
+      },
+      "pushTitle": "{doc} – {plate}",
+      "pushBody": "Expiră la {date}. Apasă pentru detalii.",
+      "pushBodyDue": "Termen de plată: {date}. Apasă pentru detalii.",
+      "push": {
+        "offNote": "Primește o notificare cu 30, 7 și 1 zi înainte de termen, pentru toate mașinile tale.",
+        "onNote": "Notificările sunt active pe acest dispozitiv: cu 30, 7 și 1 zi înainte de fiecare termen.",
+        "turnOn": "Activează notificările",
+        "turnOff": "Dezactivează",
+        "enabled": "Notificări activate.",
+        "failed": "Notificările nu au putut fi activate. Încearcă din nou.",
+        "blocked": "Notificările sunt blocate. Permite-le pentru Carnet în setările browserului sau ale telefonului.",
+        "iosInstall": "Pentru notificări pe iPhone, instalează mai întâi aplicația din meniul utilizatorului, apoi deschide pagina acolo."
+      }
+    },
     "userMenu": {
       "signOut": "Deconectare",
       "currency": "Monedă",
